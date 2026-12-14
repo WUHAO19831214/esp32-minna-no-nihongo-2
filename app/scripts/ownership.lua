@@ -1,6 +1,6 @@
 -- Coordinates screen/LED/button ownership and the 4-job firmware limit with ai_mac_mini & ai_badge.
 local M={}
-local own="/nand/apps/minna_nihongo/scripts/"
+local own="/nand/apps/minna_nihongo_2/scripts/"
 local mini="/nand/apps/ai_mac_mini/scripts/"
 local air="/nand/apps/ai_badge/scripts/"
 local pomo="/nand/apps/pomodoro_clock/scripts/"

@@ -9,7 +9,7 @@ import shutil
 from repair_esp32_history import ROOT, dataset, rebuild_mastery
 
 
-def audit(student_id="default_student"):
+def audit(student_id="minna2_default_student"):
     directory = dataset.STUDENTS_DIR / student_id
     marker = directory / "grounded_event_identity_20261024.json"
     if marker.exists():

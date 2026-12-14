@@ -9,8 +9,10 @@ from difflib import SequenceMatcher
 from typing import Any
 
 from textbook_parser.grounded_exercises import (
-    BLANK, CONTENT_VERSION, answer_variants, grammar_target, recall_target,
+    BLANK, answer_variants, grammar_target, recall_target,
 )
+
+CONTENT_VERSION = "minna2-20261214-v1"
 
 MAX_SENTENCE = 38  # two full lines on the 480px display, including option prefix
 

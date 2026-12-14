@@ -1,4 +1,4 @@
-"""Bridge to local-teaching-agent/minna-no-nihongo-agent (Lessons 001-025, Quiz Generator, and Student Profile)."""
+"""Bridge to the portable local-teaching-agent (Elementary 2, Lessons 026-050)."""
 from __future__ import annotations
 
 import csv
@@ -12,9 +12,11 @@ import sys
 import uuid
 from typing import Any
 
+ROOT = Path(__file__).resolve().parents[1]
+PORTABLE_AGENT_ROOT = ROOT.parent / "local-teaching-agent"
 AGENT_ROOT = Path(os.environ.get(
     "MINNA_AGENT_ROOT",
-    str(Path.home() / "LocalProjects/Codex/macmini/local-teaching-agent/minna-no-nihongo-agent"),
+    str(PORTABLE_AGENT_ROOT),
 )).expanduser().resolve()
 MATERIALS_DIR = AGENT_ROOT / "data" / "materials" / "japanese" / "minna_no_nihongo"
 STRUCTURED_DIR = AGENT_ROOT / "data" / "structured" / "japanese" / "minna_no_nihongo"
@@ -23,6 +25,7 @@ GRAPHS_DIR = AGENT_ROOT / "data" / "graphs"
 
 if str(AGENT_ROOT) not in sys.path:
     sys.path.insert(0, str(AGENT_ROOT))
+from curriculum import clamp_lesson
 from quiz_bank import (
     CONTENT_VERSION, finalize, make_question, question_id, resolve_review,
     review_question, translation_question, validate_question,
@@ -31,11 +34,7 @@ from quiz_bank import (
 
 def normalize_lesson(lesson: str | int) -> str:
     s = str(lesson).strip().removeprefix("lesson_").removeprefix("L").removeprefix("l")
-    try:
-        n = max(1, min(25, int(s)))
-    except ValueError:
-        n = 6
-    return f"{n:03d}"
+    return f"{clamp_lesson(s):03d}"
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -205,7 +204,7 @@ def _review_due(item: dict[str, Any]) -> bool:
 
 
 def generate_quiz_pack(lesson: str, mode: str = "fill_blank", count: int = 8,
-                       student_id: str = "default_student", *,
+                       student_id: str = "minna2_default_student", *,
                        include_student_reviews: bool = True) -> list[dict[str, Any]]:
     lid = normalize_lesson(lesson)
     sents = load_lesson_sentences(lid)
@@ -385,7 +384,7 @@ def record_quiz_submission(
     return {"ok": True, "is_correct": is_correct, "diagnosis": diagnosis}
 
 
-def get_student_summary(student_id: str = "default_student") -> dict[str, Any]:
+def get_student_summary(student_id: str = "minna2_default_student") -> dict[str, Any]:
     sdir = STUDENTS_DIR / student_id
     mastery = read_json(sdir / "mastery.json", {})
     progress = read_json(sdir / "progress.json", {})
@@ -412,7 +411,7 @@ def get_student_summary(student_id: str = "default_student") -> dict[str, Any]:
 
     return {
         "student_id": student_id,
-        "current_lesson": normalize_lesson(progress.get("current_lesson") or "006"),
+        "current_lesson": normalize_lesson(progress.get("current_lesson") or "026"),
         "total_interactions": total_interactions,
         "accuracy": accuracy,
         "mastered_labels": mastered_labels,
@@ -424,14 +423,14 @@ def get_student_summary(student_id: str = "default_student") -> dict[str, Any]:
 
 def build_lesson_bundle(
     lesson_num: int,
-    student_id: str = "default_student",
+    student_id: str = "minna2_default_student",
     *,
     include_student_reviews: bool = True,
 ) -> dict[str, Any]:
     """Build a complete self-contained lesson bundle (all 3 flashcard categories, all 4 quiz modes, and all audio tracks)."""
     from audio_engine import get_lesson_tracks
 
-    lesson_num = max(1, min(25, int(lesson_num)))
+    lesson_num = clamp_lesson(lesson_num)
     lid = f"{lesson_num:03d}"
     cards_by_cat = {
         cat: [
@@ -474,15 +473,15 @@ def build_lesson_bundle(
 
 
 def build_device_snapshot(
-    lesson_num: int = 6,
+    lesson_num: int = 26,
     flash_cat: str = "vocab",
     quiz_mode: str = "fill_blank",
-    student_id: str = "default_student",
+    student_id: str = "minna2_default_student",
     audio_cmd: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     import datetime as dt
 
-    lesson_num = max(1, min(25, int(lesson_num)))
+    lesson_num = clamp_lesson(lesson_num)
     bundle = build_lesson_bundle(lesson_num=lesson_num, student_id=student_id)
     summary = get_student_summary(student_id=student_id)
     cards = bundle["cards_by_cat"].get(flash_cat) or bundle["cards_by_cat"]["vocab"]

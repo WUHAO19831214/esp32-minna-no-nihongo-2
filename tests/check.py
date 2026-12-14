@@ -1,4 +1,4 @@
-"""Exercise production Lua model & rendering for Minna no Nihongo ESP32 app (5 tabs + 25 lesson bundles)."""
+"""Exercise production Lua model & rendering for Elementary 2 (5 tabs + Lessons 26-50)."""
 from pathlib import Path
 import json
 import sys
@@ -15,8 +15,8 @@ from preview import BitmapFont, Screen
 (ROOT / 'evidence').mkdir(exist_ok=True)
 (ROOT / 'app/assets').mkdir(parents=True, exist_ok=True)
 
-# 1. Generate seed snapshot from Lesson 6
-snapshot = build_device_snapshot(lesson_num=6, flash_cat='vocab', quiz_mode='fill_blank')
+# 1. Generate seed snapshot from Lesson 26
+snapshot = build_device_snapshot(lesson_num=26, flash_cat='vocab', quiz_mode='fill_blank')
 (ROOT / 'evidence/latest.json').write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 (ROOT / 'app/snapshot.json').write_text(json.dumps(snapshot, ensure_ascii=False) + '\n', encoding='utf-8')
 
@@ -48,14 +48,14 @@ def touch(x, y, t):
 # Verify Page 1 (Flashcards) interactions + instant category switching
 assert s.page == 1
 c_vocab, _, _ = model.current_card(s)
-assert 'L06 词汇' in c_vocab.tag
+assert 'L26 词汇' in c_vocab.tag
 
 # Tap Grammar category pill (x=220, y=70) -> should switch to grammar cards immediately!
 touch(220, 70, 1050)
 act, evt = model.touch(s, None, 1080)
 assert act == 'cat' and s.flash_cat == 'grammar'
 c_gram, _, _ = model.current_card(s)
-assert 'L06 语法' in c_gram.tag
+assert 'L26 语法' in c_gram.tag
 
 # Tap back to Vocab category pill (x=80, y=70)
 touch(80, 70, 1090)
@@ -139,16 +139,16 @@ assert s.page == 4
 render.draw(screen, s, 19150)
 screen.im.save(ROOT / 'evidence/lessons.png')
 
-# Tap Lesson 13 in grid (row 2, col 2 -> x=240, y=165) and verify apply_lesson_bundle updates all tabs!
-touch(240, 165, 19200)
+# Tap Lesson 33 in grid (second row, third column; renderer origin 20,58 + 89/47 spacing).
+touch(240, 125, 19200)
 act, evt = model.touch(s, None, 19240)
-assert act == 'lesson' and evt.type == 'select_lesson' and evt.lesson == 13
-bundle_13 = build_lesson_bundle(13)
-assert model.apply_lesson_bundle(s, table(bundle_13))
-c_13, _, _ = model.current_card(s)
-tr_13, _, _ = model.current_track(s)
-assert 'L13' in c_13.tag
-assert '第十三课' in tr_13.title
+assert act == 'lesson' and evt.type == 'select_lesson' and evt.lesson == 33
+bundle_33 = build_lesson_bundle(33)
+assert model.apply_lesson_bundle(s, table(bundle_33))
+c_33, _, _ = model.current_card(s)
+tr_33, _, _ = model.current_track(s)
+assert 'L33' in c_33.tag
+assert '第三十三课' in tr_33.title
 
 # Switch to Page 5 (Settings Tab) via 5-tab bottom bar (Tab 5 is x=382..468)
 touch(425, 452, 20000)

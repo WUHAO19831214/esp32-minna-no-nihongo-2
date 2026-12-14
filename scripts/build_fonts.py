@@ -3,18 +3,15 @@
 from __future__ import annotations
 
 from pathlib import Path
-import shutil
 import struct
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS_DIR = ROOT / "app" / "assets"
 SCRIPTS_DIR = ROOT / "app" / "scripts"
-AGENT_DATA_DIR = Path(
-    "/Users/wuhao/LocalProjects/Codex/macmini/local-teaching-agent/minna-no-nihongo-agent/data"
-)
-AUDIO_MANIFEST = ROOT / "audio" / "minna_no_nihongo_1" / "manifest.json"
-BADGE_ASSETS = Path("/Users/wuhao/LocalProjects/Codex/macmini/ESP32 in macmini/app/assets")
+LESSON_DATA_DIR = ROOT / "app" / "lessons"
+AUDIO_MANIFEST = ROOT / "audio" / "minna_no_nihongo_2" / "manifest.json"
+CLOCK_FONT = ASSETS_DIR / "rounded-40.dfn"
 
 # Extra UI characters to guarantee 100% coverage of all UI labels, feedback, and explanations
 UI_EXTRA_TEXT = (
@@ -39,8 +36,8 @@ def collect_charset() -> list[int]:
     for cp in range(0xFF01, 0xFF60):
         chars.add(chr(cp))
 
-    if AGENT_DATA_DIR.exists():
-        for p in AGENT_DATA_DIR.rglob("*"):
+    if LESSON_DATA_DIR.exists():
+        for p in LESSON_DATA_DIR.glob("L*.json"):
             if p.suffix in {".csv", ".json", ".md"} and "raw_backup" not in str(p) and "sessions" not in str(p):
                 try:
                     chars.update(p.read_text(encoding="utf-8", errors="ignore"))
@@ -160,9 +157,8 @@ def main() -> None:
         adv_items = ",".join(f"[{k}]={v}" for k, v in sorted(ascii_adv.items()))
         metrics_lua_lines.append(f"  [{size}]={{height={lh},cjk_advance={size},advance={{{adv_items}}}}},")
 
-    # Also copy rounded-40.dfn for big clock/timer digits and include its metrics
-    if (BADGE_ASSETS / "rounded-40.dfn").exists():
-        shutil.copy2(BADGE_ASSETS / "rounded-40.dfn", ASSETS_DIR / "rounded-40.dfn")
+    # Preserve the existing clock font; the standalone project has no Mac mini path dependency.
+    if CLOCK_FONT.exists():
         metrics_lua_lines.append(
             "  [40]={height=30,cjk_advance=40,advance={[48]=25,[49]=25,[50]=25,[51]=25,[52]=25,[53]=25,[54]=25,[55]=25,[56]=25,[57]=25,[58]=14,[63]=24}},"
         )

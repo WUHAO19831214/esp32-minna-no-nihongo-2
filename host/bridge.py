@@ -1,10 +1,11 @@
-"""Mac mini <-> ESP32 live study & A-B audio repeater bridge + Web Companion Console (port 7865)."""
+"""Mac <-> ESP32 大家的日语初级二 bridge + Web Companion Console (port 7866)."""
 from __future__ import annotations
 
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
+import sys
 import threading
 import time
 from typing import Any
@@ -25,6 +26,7 @@ from audio_engine import (
     slice_track_mp3,
     synthesize_japanese_mp3,
 )
+from curriculum import DEFAULT_LESSON, clamp_lesson
 from dataset import build_device_snapshot, record_quiz_submission, resolve_quiz_event
 from device import (
     MAX_LUA_SLOTS,
@@ -41,7 +43,9 @@ from device import (
 from discovery import _resolver
 
 ROOT = Path(__file__).resolve().parents[1]
-WEB_PORT = 7865
+WEB_PORT = 7866
+# Pre-scan only the mode flag so startup does not query Bluetooth in web-only mode.
+WEB_ONLY = '--web-only' in sys.argv
 
 
 class BridgeState:
@@ -49,13 +53,13 @@ class BridgeState:
         self.lock = threading.Lock()
         cfg = json.loads((ROOT / 'bridge.local.json').read_text(encoding='utf-8'))
         self.token: str = cfg['token']
-        self.student_id: str = cfg.get('student_id', 'default_student')
-        self.lesson: int = 6
+        self.student_id: str = cfg.get('student_id', 'minna2_default_student')
+        self.lesson: int = DEFAULT_LESSON
         self.flash_cat: str = 'vocab'
         self.quiz_mode: str = 'fill_blank'
         try:
             saved = json.loads((ROOT / '.runtime/study_state.json').read_text(encoding='utf-8'))
-            self.lesson = max(1, min(25, int(saved.get('lesson') or 6)))
+            self.lesson = clamp_lesson(saved.get('lesson'))
             if saved.get('flash_cat') in ('vocab', 'grammar', 'sentence'):
                 self.flash_cat = saved['flash_cat']
             if saved.get('quiz_mode') in ('fill_blank', 'correction', 'translate_zh_to_ja', 'review'):
@@ -65,7 +69,8 @@ class BridgeState:
         self.volume: int = 80
         self.slow_tts: bool = False
         self.single_loop: bool = True
-        bt_st = get_bt_status()
+        bt_st = ({'ok': True, 'connected': False, 'name': '未选择设备', 'devices': []}
+                 if WEB_ONLY else get_bt_status())
         self.bt_name: str = str(bt_st.get('name') or '未选择设备')
         self.bt_connected: bool = bool(bt_st.get('connected'))
         self.bt_devices: list[dict[str, Any]] = list(bt_st.get('devices') or [])
@@ -195,6 +200,10 @@ def recover_receiver() -> bool:
 
 
 def push_state(audio_cmd: dict[str, Any] | None = None, rebuild: bool = False) -> bool:
+    if WEB_ONLY:
+        if rebuild:
+            STATE.rebuild_snapshot(audio_cmd=audio_cmd)
+        return False
     try:
         if not STATE.bt_scanning:
             STATE.refresh_bt_status(force=False)
@@ -205,7 +214,7 @@ def push_state(audio_cmd: dict[str, Any] | None = None, rebuild: bool = False) -
             raw_snap = json.dumps(payload, ensure_ascii=False).encode('utf-8')
             up = json.loads(
                 request(
-                    '/api/files/upload?' + urllib.parse.urlencode({'path': '/apps/minna_nihongo/snapshot.json'}),
+                    '/api/files/upload?' + urllib.parse.urlencode({'path': '/apps/minna_nihongo_2/snapshot.json'}),
                     raw_snap,
                     'POST',
                     'application/octet-stream',
@@ -244,14 +253,14 @@ def push_state(audio_cmd: dict[str, Any] | None = None, rebuild: bool = False) -
 
         body = {'token': STATE.token, 'data': feed_data}
         try:
-            res = json.loads(request('/api/lua/minna_nihongo/feed', body, 'POST', timeout=6.0))
+            res = json.loads(request('/api/lua/minna_nihongo_2/feed', body, 'POST', timeout=6.0))
         except urllib.error.HTTPError as http_err:
             if http_err.code != 404 or not recover_receiver():
                 STATE.last_push_ok = False
                 if http_err.code != 404:
                     raise
                 return False
-            res = json.loads(request('/api/lua/minna_nihongo/feed', body, 'POST', timeout=6.0))
+            res = json.loads(request('/api/lua/minna_nihongo_2/feed', body, 'POST', timeout=6.0))
         STATE.receiver_state = 'ok'
         ok = bool(res.get('ok'))
         STATE.last_push_ok = ok
@@ -386,9 +395,10 @@ def handle_device_event(ev: dict[str, Any]) -> None:
     print(f'[ESP32 Event] {json.dumps(ev, ensure_ascii=False)}', flush=True)
 
     if etype == 'select_lesson':
-        HOST_PLAYER.stop()
+        if not WEB_ONLY:
+            HOST_PLAYER.stop()
         with STATE.lock:
-            STATE.lesson = max(1, min(25, int(ev.get('lesson') or STATE.lesson)))
+            STATE.lesson = clamp_lesson(ev.get('lesson') or STATE.lesson)
             if ev.get('flash_cat'):
                 STATE.flash_cat = str(ev['flash_cat'])
             if ev.get('quiz_mode'):
@@ -397,13 +407,13 @@ def handle_device_event(ev: dict[str, Any]) -> None:
 
     elif etype == 'select_flash_cat':
         with STATE.lock:
-            STATE.lesson = max(1, min(25, int(ev.get('lesson') or STATE.lesson)))
+            STATE.lesson = clamp_lesson(ev.get('lesson') or STATE.lesson)
             STATE.flash_cat = str(ev.get('flash_cat') or 'vocab')
         push_state(rebuild=True)
 
     elif etype == 'select_quiz_mode':
         with STATE.lock:
-            STATE.lesson = max(1, min(25, int(ev.get('lesson') or STATE.lesson)))
+            STATE.lesson = clamp_lesson(ev.get('lesson') or STATE.lesson)
             STATE.quiz_mode = str(ev.get('quiz_mode') or 'fill_blank')
         push_state(rebuild=True)
 
@@ -489,7 +499,7 @@ def handle_device_event(ev: dict[str, Any]) -> None:
 
     elif etype == 'quiz_answer':
         if ev.get('lesson'):
-            STATE.lesson = max(1, min(25, int(ev['lesson'])))
+            STATE.lesson = clamp_lesson(ev['lesson'])
         chosen = int(ev.get('chosen') or 0)
         quiz_item = resolve_quiz_event(ev, STATE.snapshot)
         if not quiz_item:
@@ -574,7 +584,7 @@ def poll_events_once() -> int:
             if _last_ack_id is not None:
                 req_body['ack'] = _last_ack_id
             res = json.loads(
-                request('/api/lua/minna_nihongo/events', req_body, 'POST', timeout=4.0)
+                request('/api/lua/minna_nihongo_2/events', req_body, 'POST', timeout=4.0)
             )
             ev = res.get('event')
             if not isinstance(ev, dict):
@@ -584,7 +594,7 @@ def poll_events_once() -> int:
                 break
             _last_ack_id = ev_id
             handle_device_event(ev)
-            request('/api/lua/minna_nihongo/events', {'token': STATE.token, 'ack': ev_id}, 'POST', timeout=4.0)
+            request('/api/lua/minna_nihongo_2/events', {'token': STATE.token, 'ack': ev_id}, 'POST', timeout=4.0)
             count += 1
         return count
     except urllib.error.HTTPError as err:
@@ -600,7 +610,7 @@ WEB_HTML = """<!doctype html>
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>大家的日语 · ESP32 学习端与喜马拉雅 AB 复读控制台</title>
+<title>大家的日语初级 2 · ESP32 学习端与喜马拉雅 AB 复读控制台</title>
 <style>
   :root {
     --bg: #080d14;
@@ -618,6 +628,7 @@ WEB_HTML = """<!doctype html>
     margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", sans-serif;
     background: var(--bg); color: var(--text); padding: 20px;
   }
+  [hidden] { display: none !important; }
   .wrap { max-width: 1120px; margin: 0 auto; }
   header {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -664,13 +675,13 @@ WEB_HTML = """<!doctype html>
 <body>
 <div class="wrap">
   <header>
-    <h1><span class="dot" id="connDot"></span> 大家的日语 · ESP32 随身学习端 & 喜马拉雅 AB 复读机</h1>
-    <div class="btns">
-      <button class="primary" onclick="apiCall('/api/esp/activate')">在 ESP32 上打开「大家的日语」</button>
+    <h1><span class="dot" id="connDot"></span> 大家的日语初级 2 · ESP32 随身学习端 & 喜马拉雅 AB 复读机</h1>
+    <div class="btns device-only">
+      <button class="primary" onclick="apiCall('/api/esp/activate')">在 ESP32 上打开「大家的日语初级 2」</button>
       <button onclick="apiCall('/api/esp/badge')">切回「AI Mac mini 状态牌」</button>
     </div>
   </header>
-  <div class="card" style="margin-bottom:14px">
+  <div class="card device-only" style="margin-bottom:14px">
     <h2>HomePod / AirPlay 输出</h2>
     <select id="airplayOutputs"></select>
     <button onclick="refreshAirplay()">刷新输出</button>
@@ -682,13 +693,13 @@ WEB_HTML = """<!doctype html>
   </div>
   <div class="grid">
     <div class="card">
-      <h2>课次选择 (与 ESP32 实时同步 L01-L25)</h2>
+      <h2>初级 2 课次选择 (与 ESP32 实时同步 L26-L50)</h2>
       <div class="lesson-grid" id="lessonGrid"></div>
       <h2>学情与 GNN 导学状态</h2>
       <div class="stat" id="summaryBox">正在读取学情...</div>
     </div>
     <div class="card">
-      <h2 id="trackHeader">喜马拉雅《大家的日语初级1(第二版听力练习)》全套离线音轨 (238首)</h2>
+      <h2 id="trackHeader">喜马拉雅《大家的日语初级2(第二版听力练习)》全套离线音轨 (225首)</h2>
       <div class="ab-box">
         <div style="font-weight:600;margin-bottom:6px" id="nowPlayingTitle">点击下方任意音轨试听或投送到 ESP32 喇叭复读</div>
         <audio id="webAudio" controls></audio>
@@ -697,8 +708,8 @@ WEB_HTML = """<!doctype html>
           <span>A(秒): <input type="number" id="inA" value="0" min="0"/></span>
           <button onclick="markWebB()">设为终点 B</button>
           <span>B(秒): <input type="number" id="inB" value="12" min="1"/></span>
-          <button class="orange" onclick="beamABToEsp(true)">投送 AB 段到 ESP32 喇叭循环复读</button>
-          <button class="primary" onclick="beamABToEsp(false)">从 A 点播放 (ESP32 喇叭)</button>
+          <button class="orange device-only" onclick="beamABToEsp(true)">投送 AB 段到 ESP32 喇叭循环复读</button>
+          <button class="primary device-only" onclick="beamABToEsp(false)">从 A 点播放 (ESP32 喇叭)</button>
         </div>
       </div>
       <div class="track-list" id="trackList" style="margin-top:14px"></div>
@@ -713,11 +724,12 @@ async function refreshAirplay(){
 }
 async function selectAirplay(){await airplayAction('select',document.getElementById('airplayOutputs').value);}
 async function airplayAction(action,uid){const st=await (await fetch('/api/esp/airplay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,uid})})).json();document.getElementById('airplayResult').textContent=st.ok?'操作成功':st.error;}
-refreshAirplay();
+let airplayInitialized = false;
 
-let currentLesson = 6;
-let currentTrackIndex = 52;
+let currentLesson = 26;
+let currentTrackIndex = 1;
 let tracks = [];
+let webOnly = false;
 const audio = document.getElementById('webAudio');
 let webLoop = false;
 
@@ -790,24 +802,31 @@ function renderTracks() {
       </div>
       <div class="btns">
         <button onclick='playWebTrack(${JSON.stringify(tr)})'>网页试听</button>
-        <button class="primary" onclick='currentTrackIndex=${tr.index};beamABToEsp(false)'>ESP32 播放</button>
+        <button class="primary device-only" onclick='currentTrackIndex=${tr.index};beamABToEsp(false)'>ESP32 播放</button>
       </div>
     `;
     box.appendChild(row);
   }
+  // Every render path (state refresh and web playback) must preserve web-only controls.
+  document.querySelectorAll('.device-only').forEach(el => { el.hidden = webOnly; });
 }
 
 async function loadState() {
   const res = await fetch('/api/state');
   const st = await res.json();
   currentLesson = st.lesson;
+  webOnly = Boolean(st.web_only);
+  if (!webOnly && !airplayInitialized) {
+    airplayInitialized = true;
+    refreshAirplay();
+  }
   tracks = st.tracks || [];
   if (tracks.length && !tracks.some(t => t.index === currentTrackIndex)) {
     currentTrackIndex = tracks[0].index;
   }
   const g = document.getElementById('lessonGrid');
   g.innerHTML = '';
-  for (let i = 1; i <= 25; i++) {
+  for (let i = 26; i <= 50; i++) {
     const b = document.createElement('button');
     b.textContent = `第${String(i).padStart(2,'0')}课`;
     if (i === currentLesson) b.className = 'active';
@@ -816,7 +835,7 @@ async function loadState() {
   }
   const s = st.summary || {};
   document.getElementById('summaryBox').innerHTML = `
-    <div><b>ESP32 在线状态:</b> ${st.esp_online ? '<span style="color:#5ce6c0">已连接 (' + st.device_host + ')</span>' : '等待连接'}</div>
+    <div><b>运行模式:</b> ${st.web_only ? '<span style="color:#5ce6c0">MacBook 离线网页试听（不连接 ESP32）</span>' : (st.esp_online ? '<span style="color:#5ce6c0">ESP32 已连接 (' + st.device_host + ')</span>' : '等待 ESP32 连接')}</div>
     <div><b>当前同步课次:</b> 第 ${String(st.lesson).padStart(2,'0')} 课</div>
     <div><b>累计练习交互:</b> ${s.total_interactions || 0} 次 (正确率 ${s.accuracy || 100}%)</div>
     <div><b>待复习错题数:</b> ${s.pending_reviews || 0} 题</div>
@@ -857,6 +876,9 @@ class WebHandler(BaseHTTPRequestHandler):
             return
 
         if parsed.path == '/api/airplay':
+            if WEB_ONLY:
+                self._send_json({'ok': True, 'items': [], 'uid': '', 'web_only': True})
+                return
             try: self._send_json({'ok':True,'items':airplay_outputs(),'uid':AIRPLAY.uid,'error':AIRPLAY.error})
             except Exception as exc: self._send_json({'ok':False,'error':str(exc)},503)
             return
@@ -867,7 +889,8 @@ class WebHandler(BaseHTTPRequestHandler):
                 {
                     'ok': True,
                     'esp_online': STATE.last_push_ok,
-                    'device_host': _resolver.host or '192.168.31.124',
+                    'web_only': WEB_ONLY,
+                    'device_host': None if WEB_ONLY else (_resolver.host or '192.168.31.124'),
                     'lesson': STATE.lesson,
                     'flash_cat': STATE.flash_cat,
                     'quiz_mode': STATE.quiz_mode,
@@ -911,6 +934,13 @@ class WebHandler(BaseHTTPRequestHandler):
         length = int(self.headers.get('Content-Length') or 0)
         body = json.loads(self.rfile.read(length) or b'{}') if length > 0 else {}
 
+        if WEB_ONLY and self.path in {
+            '/api/esp/airplay', '/api/esp/bt', '/api/esp/ab', '/api/esp/activate',
+            '/api/esp/badge', '/api/esp/deploy',
+        }:
+            self._send_json({'ok': False, 'error': 'web_only_mode', 'recorded': False}, 409)
+            return
+
         if self.path == '/api/esp/airplay':
             try:
                 action=body.get('action','select')
@@ -938,7 +968,7 @@ class WebHandler(BaseHTTPRequestHandler):
             return
 
         if self.path == '/api/esp/lesson':
-            handle_device_event({'type': 'select_lesson', 'lesson': int(body.get('lesson') or 6)})
+            handle_device_event({'type': 'select_lesson', 'lesson': int(body.get('lesson') or DEFAULT_LESSON)})
             self._send_json({'ok': True, 'lesson': STATE.lesson})
             return
 
@@ -966,7 +996,7 @@ class WebHandler(BaseHTTPRequestHandler):
             handle_device_event(
                 {
                     'type': 'audio_play',
-                    'track_index': int(body.get('track_index') or 52),
+                    'track_index': int(body.get('track_index') or 1),
                     'start_sec': float(body.get('start_sec') or 0),
                     'end_sec': float(body.get('end_sec') or 15),
                     'ab_state': str(body.get('ab_state') or 'loop'),
@@ -998,10 +1028,19 @@ class WebHandler(BaseHTTPRequestHandler):
         self.send_error(404)
 
 
-def run_daemon() -> None:
-    server = ThreadingHTTPServer(('127.0.0.1', WEB_PORT), WebHandler)
+def run_daemon(host: str = '127.0.0.1', port: int = WEB_PORT) -> None:
+    server = ThreadingHTTPServer((host, port), WebHandler)
+    if WEB_ONLY:
+        print(f'[Minna Elementary 2] Offline web console at http://{host}:{port}', flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            server.server_close()
+        return
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    print(f'[Minna no Nihongo Bridge] Web console running at http://127.0.0.1:{WEB_PORT}', flush=True)
+    print(f'[Minna Elementary 2 Bridge] Web console running at http://{host}:{port}', flush=True)
 
     push_state(rebuild=True)
     last_heartbeat = time.monotonic()
@@ -1023,9 +1062,13 @@ def run_daemon() -> None:
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--once', action='store_true', help='Push snapshot once and exit')
+    parser.add_argument('--web-only', action='store_true', help='Run the web console without ESP32 discovery or uploads')
+    parser.add_argument('--host', default='127.0.0.1')
+    parser.add_argument('--port', type=int, default=WEB_PORT)
     args = parser.parse_args()
+    WEB_ONLY = args.web_only
     if args.once:
         ok = push_state(rebuild=True)
         print(json.dumps({'ok': ok, 'lesson': STATE.lesson}, ensure_ascii=False))
         raise SystemExit(0 if ok else 1)
-    run_daemon()
+    run_daemon(args.host, args.port)

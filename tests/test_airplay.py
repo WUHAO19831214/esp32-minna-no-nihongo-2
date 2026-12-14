@@ -73,9 +73,9 @@ class AirPlayTests(unittest.TestCase):
             self.assertEqual(feed.call_args.kwargs['audio_cmd']['action'],'tts')
         with patch.object(bridge.STATE,'audio_target','airplay'),patch.object(bridge.STATE,'volume',25), \
              patch.object(bridge.HOST_PLAYER,'stop'),patch.object(bridge.AIRPLAY,'play') as play, \
-             patch.object(bridge,'load_manifest',return_value={'tracks':[{'index':52,'duration':200}]}), \
+             patch.object(bridge,'load_manifest',return_value={'tracks':[{'index':1,'duration':200}]}), \
              patch.object(bridge,'slice_track_mp3',return_value=(b'ab',2,5)),patch.object(bridge,'push_state'):
-            bridge._start_track_playback(52,2,5,'loop')
+            bridge._start_track_playback(1,2,5,'loop')
             play.assert_called_once_with(b'ab',loop=True,volume=25)
 
 if __name__=='__main__':unittest.main()

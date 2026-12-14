@@ -1,0 +1,2295 @@
+{
+  "ok": true,
+  "album_id": 67844970,
+  "album_title": "大家的日语初级2(第二版听力练习)",
+  "track_count": 225,
+  "decoded_ok": 225,
+  "lesson_track_counts": {
+    "26": 9,
+    "27": 9,
+    "28": 9,
+    "29": 9,
+    "30": 9,
+    "31": 9,
+    "32": 9,
+    "33": 9,
+    "34": 9,
+    "35": 9,
+    "36": 9,
+    "37": 9,
+    "38": 9,
+    "39": 9,
+    "40": 9,
+    "41": 9,
+    "42": 9,
+    "43": 9,
+    "44": 9,
+    "45": 9,
+    "46": 9,
+    "47": 9,
+    "48": 9,
+    "49": 9,
+    "50": 9
+  },
+  "total_bytes": 162656464,
+  "ab_slice": {
+    "track": 1,
+    "start": 0.0,
+    "end": 5.0,
+    "duration": 5.0,
+    "bytes": 20492
+  },
+  "errors": [],
+  "tracks": [
+    {
+      "index": 1,
+      "lesson": "026",
+      "file": "lesson_026/001_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 232.388118,
+      "bytes": 1859753,
+      "error": ""
+    },
+    {
+      "index": 2,
+      "lesson": "026",
+      "file": "lesson_026/002_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 16.767619,
+      "bytes": 134626,
+      "error": ""
+    },
+    {
+      "index": 3,
+      "lesson": "026",
+      "file": "lesson_026/003_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 61.303492,
+      "bytes": 490937,
+      "error": ""
+    },
+    {
+      "index": 4,
+      "lesson": "026",
+      "file": "lesson_026/004_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 45.281723,
+      "bytes": 362832,
+      "error": ""
+    },
+    {
+      "index": 5,
+      "lesson": "026",
+      "file": "lesson_026/005_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 112.340952,
+      "bytes": 899283,
+      "error": ""
+    },
+    {
+      "index": 6,
+      "lesson": "026",
+      "file": "lesson_026/006_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 481.027392,
+      "bytes": 3848821,
+      "error": ""
+    },
+    {
+      "index": 7,
+      "lesson": "026",
+      "file": "lesson_026/007_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 123.300771,
+      "bytes": 987054,
+      "error": ""
+    },
+    {
+      "index": 8,
+      "lesson": "026",
+      "file": "lesson_026/008_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 32.882268,
+      "bytes": 263567,
+      "error": ""
+    },
+    {
+      "index": 9,
+      "lesson": "026",
+      "file": "lesson_026/009_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 98.548299,
+      "bytes": 788941,
+      "error": ""
+    },
+    {
+      "index": 10,
+      "lesson": "027",
+      "file": "lesson_027/010_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 222.310658,
+      "bytes": 1779087,
+      "error": ""
+    },
+    {
+      "index": 11,
+      "lesson": "027",
+      "file": "lesson_027/011_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 21.736689,
+      "bytes": 174541,
+      "error": ""
+    },
+    {
+      "index": 12,
+      "lesson": "027",
+      "file": "lesson_027/012_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 50.390113,
+      "bytes": 403583,
+      "error": ""
+    },
+    {
+      "index": 13,
+      "lesson": "027",
+      "file": "lesson_027/013_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 44.027846,
+      "bytes": 352801,
+      "error": ""
+    },
+    {
+      "index": 14,
+      "lesson": "027",
+      "file": "lesson_027/014_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 126.133605,
+      "bytes": 1009624,
+      "error": ""
+    },
+    {
+      "index": 15,
+      "lesson": "027",
+      "file": "lesson_027/015_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 466.027302,
+      "bytes": 3728866,
+      "error": ""
+    },
+    {
+      "index": 16,
+      "lesson": "027",
+      "file": "lesson_027/016_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 117.077823,
+      "bytes": 937108,
+      "error": ""
+    },
+    {
+      "index": 17,
+      "lesson": "027",
+      "file": "lesson_027/017_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 39.012336,
+      "bytes": 312677,
+      "error": ""
+    },
+    {
+      "index": 18,
+      "lesson": "027",
+      "file": "lesson_027/018_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 105.142766,
+      "bytes": 841604,
+      "error": ""
+    },
+    {
+      "index": 19,
+      "lesson": "028",
+      "file": "lesson_028/019_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 225.143492,
+      "bytes": 1801657,
+      "error": ""
+    },
+    {
+      "index": 20,
+      "lesson": "028",
+      "file": "lesson_028/020_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 21.64381,
+      "bytes": 173706,
+      "error": ""
+    },
+    {
+      "index": 21,
+      "lesson": "028",
+      "file": "lesson_028/021_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 71.798912,
+      "bytes": 574946,
+      "error": ""
+    },
+    {
+      "index": 22,
+      "lesson": "028",
+      "file": "lesson_028/022_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 58.609977,
+      "bytes": 469412,
+      "error": ""
+    },
+    {
+      "index": 23,
+      "lesson": "028",
+      "file": "lesson_028/023_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 108.904399,
+      "bytes": 871697,
+      "error": ""
+    },
+    {
+      "index": 24,
+      "lesson": "028",
+      "file": "lesson_028/024_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 399.200272,
+      "bytes": 3194088,
+      "error": ""
+    },
+    {
+      "index": 25,
+      "lesson": "028",
+      "file": "lesson_028/025_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 132.495873,
+      "bytes": 1060615,
+      "error": ""
+    },
+    {
+      "index": 26,
+      "lesson": "028",
+      "file": "lesson_028/026_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 33.532426,
+      "bytes": 268791,
+      "error": ""
+    },
+    {
+      "index": 27,
+      "lesson": "028",
+      "file": "lesson_028/027_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 86.520363,
+      "bytes": 692811,
+      "error": ""
+    },
+    {
+      "index": 28,
+      "lesson": "029",
+      "file": "lesson_029/028_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 269.540045,
+      "bytes": 2156922,
+      "error": ""
+    },
+    {
+      "index": 29,
+      "lesson": "029",
+      "file": "lesson_029/029_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 15.513741,
+      "bytes": 124595,
+      "error": ""
+    },
+    {
+      "index": 30,
+      "lesson": "029",
+      "file": "lesson_029/030_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 55.823583,
+      "bytes": 447051,
+      "error": ""
+    },
+    {
+      "index": 31,
+      "lesson": "029",
+      "file": "lesson_029/031_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 51.411791,
+      "bytes": 411942,
+      "error": ""
+    },
+    {
+      "index": 32,
+      "lesson": "029",
+      "file": "lesson_029/032_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 65.947483,
+      "bytes": 528135,
+      "error": ""
+    },
+    {
+      "index": 33,
+      "lesson": "029",
+      "file": "lesson_029/033_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 381.413787,
+      "bytes": 3051773,
+      "error": ""
+    },
+    {
+      "index": 34,
+      "lesson": "029",
+      "file": "lesson_029/034_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 107.232562,
+      "bytes": 858323,
+      "error": ""
+    },
+    {
+      "index": 35,
+      "lesson": "029",
+      "file": "lesson_029/035_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 26.937959,
+      "bytes": 216128,
+      "error": ""
+    },
+    {
+      "index": 36,
+      "lesson": "029",
+      "file": "lesson_029/036_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 89.492517,
+      "bytes": 716426,
+      "error": ""
+    },
+    {
+      "index": 37,
+      "lesson": "030",
+      "file": "lesson_030/037_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 217.898866,
+      "bytes": 1743769,
+      "error": ""
+    },
+    {
+      "index": 38,
+      "lesson": "030",
+      "file": "lesson_030/038_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 16.674739,
+      "bytes": 133999,
+      "error": ""
+    },
+    {
+      "index": 39,
+      "lesson": "030",
+      "file": "lesson_030/039_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 47.04644,
+      "bytes": 376834,
+      "error": ""
+    },
+    {
+      "index": 40,
+      "lesson": "030",
+      "file": "lesson_030/040_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 49.972154,
+      "bytes": 400239,
+      "error": ""
+    },
+    {
+      "index": 41,
+      "lesson": "030",
+      "file": "lesson_030/041_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 77.139501,
+      "bytes": 617578,
+      "error": ""
+    },
+    {
+      "index": 42,
+      "lesson": "030",
+      "file": "lesson_030/042_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 362.977143,
+      "bytes": 2904442,
+      "error": ""
+    },
+    {
+      "index": 43,
+      "lesson": "030",
+      "file": "lesson_030/043_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 111.319274,
+      "bytes": 891133,
+      "error": ""
+    },
+    {
+      "index": 44,
+      "lesson": "030",
+      "file": "lesson_030/044_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 35.111383,
+      "bytes": 281539,
+      "error": ""
+    },
+    {
+      "index": 45,
+      "lesson": "030",
+      "file": "lesson_030/045_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 98.873379,
+      "bytes": 791449,
+      "error": ""
+    },
+    {
+      "index": 46,
+      "lesson": "031",
+      "file": "lesson_031/046_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 185.808889,
+      "bytes": 1486933,
+      "error": ""
+    },
+    {
+      "index": 47,
+      "lesson": "031",
+      "file": "lesson_031/047_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 20.297052,
+      "bytes": 162839,
+      "error": ""
+    },
+    {
+      "index": 48,
+      "lesson": "031",
+      "file": "lesson_031/048_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 61.024853,
+      "bytes": 488847,
+      "error": ""
+    },
+    {
+      "index": 49,
+      "lesson": "031",
+      "file": "lesson_031/049_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 50.297234,
+      "bytes": 402956,
+      "error": ""
+    },
+    {
+      "index": 50,
+      "lesson": "031",
+      "file": "lesson_031/050_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 137.882902,
+      "bytes": 1103665,
+      "error": ""
+    },
+    {
+      "index": 51,
+      "lesson": "031",
+      "file": "lesson_031/051_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 475.501043,
+      "bytes": 1902385,
+      "error": ""
+    },
+    {
+      "index": 52,
+      "lesson": "031",
+      "file": "lesson_031/052_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 116.009705,
+      "bytes": 464397,
+      "error": ""
+    },
+    {
+      "index": 53,
+      "lesson": "031",
+      "file": "lesson_031/053_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 30.560272,
+      "bytes": 244968,
+      "error": ""
+    },
+    {
+      "index": 54,
+      "lesson": "031",
+      "file": "lesson_031/054_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 114.244989,
+      "bytes": 457396,
+      "error": ""
+    },
+    {
+      "index": 55,
+      "lesson": "032",
+      "file": "lesson_032/055_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 269.958005,
+      "bytes": 2160266,
+      "error": ""
+    },
+    {
+      "index": 56,
+      "lesson": "032",
+      "file": "lesson_032/056_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 20.761451,
+      "bytes": 166600,
+      "error": ""
+    },
+    {
+      "index": 57,
+      "lesson": "032",
+      "file": "lesson_032/057_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 62.13941,
+      "bytes": 497624,
+      "error": ""
+    },
+    {
+      "index": 58,
+      "lesson": "032",
+      "file": "lesson_032/058_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 42.913288,
+      "bytes": 343815,
+      "error": ""
+    },
+    {
+      "index": 59,
+      "lesson": "032",
+      "file": "lesson_032/059_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 65.158005,
+      "bytes": 521866,
+      "error": ""
+    },
+    {
+      "index": 60,
+      "lesson": "032",
+      "file": "lesson_032/060_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 432.729887,
+      "bytes": 3462417,
+      "error": ""
+    },
+    {
+      "index": 61,
+      "lesson": "032",
+      "file": "lesson_032/061_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 127.759002,
+      "bytes": 1022581,
+      "error": ""
+    },
+    {
+      "index": 62,
+      "lesson": "032",
+      "file": "lesson_032/062_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 20.993651,
+      "bytes": 168481,
+      "error": ""
+    },
+    {
+      "index": 63,
+      "lesson": "032",
+      "file": "lesson_032/063_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 112.340952,
+      "bytes": 899283,
+      "error": ""
+    },
+    {
+      "index": 64,
+      "lesson": "033",
+      "file": "lesson_033/064_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 237.775147,
+      "bytes": 1902803,
+      "error": ""
+    },
+    {
+      "index": 65,
+      "lesson": "033",
+      "file": "lesson_033/065_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 25.080363,
+      "bytes": 201291,
+      "error": ""
+    },
+    {
+      "index": 66,
+      "lesson": "033",
+      "file": "lesson_033/066_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 67.897959,
+      "bytes": 543808,
+      "error": ""
+    },
+    {
+      "index": 67,
+      "lesson": "033",
+      "file": "lesson_033/067_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 48.439637,
+      "bytes": 388119,
+      "error": ""
+    },
+    {
+      "index": 68,
+      "lesson": "033",
+      "file": "lesson_033/068_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 160.220499,
+      "bytes": 1282342,
+      "error": ""
+    },
+    {
+      "index": 69,
+      "lesson": "033",
+      "file": "lesson_033/069_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 380.810068,
+      "bytes": 3046966,
+      "error": ""
+    },
+    {
+      "index": 70,
+      "lesson": "033",
+      "file": "lesson_033/070_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 135.375147,
+      "bytes": 1083603,
+      "error": ""
+    },
+    {
+      "index": 71,
+      "lesson": "033",
+      "file": "lesson_033/071_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 17.882177,
+      "bytes": 143613,
+      "error": ""
+    },
+    {
+      "index": 72,
+      "lesson": "033",
+      "file": "lesson_033/072_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 109.693878,
+      "bytes": 878176,
+      "error": ""
+    },
+    {
+      "index": 73,
+      "lesson": "034",
+      "file": "lesson_034/073_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 226.536689,
+      "bytes": 906597,
+      "error": ""
+    },
+    {
+      "index": 74,
+      "lesson": "034",
+      "file": "lesson_034/074_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 21.64381,
+      "bytes": 173706,
+      "error": ""
+    },
+    {
+      "index": 75,
+      "lesson": "034",
+      "file": "lesson_034/075_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 71.473832,
+      "bytes": 286346,
+      "error": ""
+    },
+    {
+      "index": 76,
+      "lesson": "034",
+      "file": "lesson_034/076_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 66.133243,
+      "bytes": 264926,
+      "error": ""
+    },
+    {
+      "index": 77,
+      "lesson": "034",
+      "file": "lesson_034/077_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 82.71229,
+      "bytes": 331277,
+      "error": ""
+    },
+    {
+      "index": 78,
+      "lesson": "034",
+      "file": "lesson_034/078_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 373.844082,
+      "bytes": 1495815,
+      "error": ""
+    },
+    {
+      "index": 79,
+      "lesson": "034",
+      "file": "lesson_034/079_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 128.455601,
+      "bytes": 514238,
+      "error": ""
+    },
+    {
+      "index": 80,
+      "lesson": "034",
+      "file": "lesson_034/080_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 33.068027,
+      "bytes": 265030,
+      "error": ""
+    },
+    {
+      "index": 81,
+      "lesson": "034",
+      "file": "lesson_034/081_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 111.412154,
+      "bytes": 446006,
+      "error": ""
+    },
+    {
+      "index": 82,
+      "lesson": "035",
+      "file": "lesson_035/082_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 234.338594,
+      "bytes": 937735,
+      "error": ""
+    },
+    {
+      "index": 83,
+      "lesson": "035",
+      "file": "lesson_035/083_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 22.479728,
+      "bytes": 180393,
+      "error": ""
+    },
+    {
+      "index": 84,
+      "lesson": "035",
+      "file": "lesson_035/084_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 61.675011,
+      "bytes": 247058,
+      "error": ""
+    },
+    {
+      "index": 85,
+      "lesson": "035",
+      "file": "lesson_035/085_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 53.455147,
+      "bytes": 214248,
+      "error": ""
+    },
+    {
+      "index": 86,
+      "lesson": "035",
+      "file": "lesson_035/086_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 160.174059,
+      "bytes": 641089,
+      "error": ""
+    },
+    {
+      "index": 87,
+      "lesson": "035",
+      "file": "lesson_035/087_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 482.14195,
+      "bytes": 1928926,
+      "error": ""
+    },
+    {
+      "index": 88,
+      "lesson": "035",
+      "file": "lesson_035/088_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 143.084172,
+      "bytes": 572753,
+      "error": ""
+    },
+    {
+      "index": 89,
+      "lesson": "035",
+      "file": "lesson_035/089_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 29.770794,
+      "bytes": 238698,
+      "error": ""
+    },
+    {
+      "index": 90,
+      "lesson": "035",
+      "file": "lesson_035/090_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 87.91356,
+      "bytes": 352070,
+      "error": ""
+    },
+    {
+      "index": 91,
+      "lesson": "036",
+      "file": "lesson_036/091_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 180.654059,
+      "bytes": 723009,
+      "error": ""
+    },
+    {
+      "index": 92,
+      "lesson": "036",
+      "file": "lesson_036/092_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 22.061769,
+      "bytes": 177049,
+      "error": ""
+    },
+    {
+      "index": 93,
+      "lesson": "036",
+      "file": "lesson_036/093_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 72.68127,
+      "bytes": 291153,
+      "error": ""
+    },
+    {
+      "index": 94,
+      "lesson": "036",
+      "file": "lesson_036/094_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 60.931973,
+      "bytes": 244132,
+      "error": ""
+    },
+    {
+      "index": 95,
+      "lesson": "036",
+      "file": "lesson_036/095_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 88.14576,
+      "bytes": 353011,
+      "error": ""
+    },
+    {
+      "index": 96,
+      "lesson": "036",
+      "file": "lesson_036/096_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 455.253243,
+      "bytes": 1821406,
+      "error": ""
+    },
+    {
+      "index": 97,
+      "lesson": "036",
+      "file": "lesson_036/097_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 107.325442,
+      "bytes": 429706,
+      "error": ""
+    },
+    {
+      "index": 98,
+      "lesson": "036",
+      "file": "lesson_036/098_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 23.037007,
+      "bytes": 184781,
+      "error": ""
+    },
+    {
+      "index": 99,
+      "lesson": "036",
+      "file": "lesson_036/099_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 94.972426,
+      "bytes": 380282,
+      "error": ""
+    },
+    {
+      "index": 100,
+      "lesson": "037",
+      "file": "lesson_037/100_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 254.957914,
+      "bytes": 1020282,
+      "error": ""
+    },
+    {
+      "index": 101,
+      "lesson": "037",
+      "file": "lesson_037/101_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 22.851247,
+      "bytes": 183319,
+      "error": ""
+    },
+    {
+      "index": 102,
+      "lesson": "037",
+      "file": "lesson_037/102_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 55.034104,
+      "bytes": 440781,
+      "error": ""
+    },
+    {
+      "index": 103,
+      "lesson": "037",
+      "file": "lesson_037/103_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 60.328254,
+      "bytes": 241729,
+      "error": ""
+    },
+    {
+      "index": 104,
+      "lesson": "037",
+      "file": "lesson_037/104_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 115.823946,
+      "bytes": 463665,
+      "error": ""
+    },
+    {
+      "index": 105,
+      "lesson": "037",
+      "file": "lesson_037/105_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 396.506757,
+      "bytes": 1586408,
+      "error": ""
+    },
+    {
+      "index": 106,
+      "lesson": "037",
+      "file": "lesson_037/106_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 117.217143,
+      "bytes": 469308,
+      "error": ""
+    },
+    {
+      "index": 107,
+      "lesson": "037",
+      "file": "lesson_037/107_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 34.136145,
+      "bytes": 273598,
+      "error": ""
+    },
+    {
+      "index": 108,
+      "lesson": "037",
+      "file": "lesson_037/108_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 90.560635,
+      "bytes": 362624,
+      "error": ""
+    },
+    {
+      "index": 109,
+      "lesson": "038",
+      "file": "lesson_038/109_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 246.45941,
+      "bytes": 986219,
+      "error": ""
+    },
+    {
+      "index": 110,
+      "lesson": "038",
+      "file": "lesson_038/110_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 26.937959,
+      "bytes": 216128,
+      "error": ""
+    },
+    {
+      "index": 111,
+      "lesson": "038",
+      "file": "lesson_038/111_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 66.551202,
+      "bytes": 266597,
+      "error": ""
+    },
+    {
+      "index": 112,
+      "lesson": "038",
+      "file": "lesson_038/112_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 53.269388,
+      "bytes": 213517,
+      "error": ""
+    },
+    {
+      "index": 113,
+      "lesson": "038",
+      "file": "lesson_038/113_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 84.569887,
+      "bytes": 338695,
+      "error": ""
+    },
+    {
+      "index": 114,
+      "lesson": "038",
+      "file": "lesson_038/114_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 523.10195,
+      "bytes": 2092766,
+      "error": ""
+    },
+    {
+      "index": 115,
+      "lesson": "038",
+      "file": "lesson_038/115_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 123.532971,
+      "bytes": 494490,
+      "error": ""
+    },
+    {
+      "index": 116,
+      "lesson": "038",
+      "file": "lesson_038/116_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 35.111383,
+      "bytes": 281539,
+      "error": ""
+    },
+    {
+      "index": 117,
+      "lesson": "038",
+      "file": "lesson_038/117_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 115.498866,
+      "bytes": 462411,
+      "error": ""
+    },
+    {
+      "index": 118,
+      "lesson": "039",
+      "file": "lesson_039/118_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 228.301406,
+      "bytes": 913598,
+      "error": ""
+    },
+    {
+      "index": 119,
+      "lesson": "039",
+      "file": "lesson_039/119_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 21.829569,
+      "bytes": 175168,
+      "error": ""
+    },
+    {
+      "index": 120,
+      "lesson": "039",
+      "file": "lesson_039/120_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 65.575964,
+      "bytes": 262731,
+      "error": ""
+    },
+    {
+      "index": 121,
+      "lesson": "039",
+      "file": "lesson_039/121_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 39.941134,
+      "bytes": 160122,
+      "error": ""
+    },
+    {
+      "index": 122,
+      "lesson": "039",
+      "file": "lesson_039/122_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 79.925896,
+      "bytes": 320096,
+      "error": ""
+    },
+    {
+      "index": 123,
+      "lesson": "039",
+      "file": "lesson_039/123_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 497.56,
+      "bytes": 1990679,
+      "error": ""
+    },
+    {
+      "index": 124,
+      "lesson": "039",
+      "file": "lesson_039/124_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 132.356553,
+      "bytes": 529807,
+      "error": ""
+    },
+    {
+      "index": 125,
+      "lesson": "039",
+      "file": "lesson_039/125_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 18.950295,
+      "bytes": 152181,
+      "error": ""
+    },
+    {
+      "index": 126,
+      "lesson": "039",
+      "file": "lesson_039/126_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 120.978776,
+      "bytes": 484354,
+      "error": ""
+    },
+    {
+      "index": 127,
+      "lesson": "040",
+      "file": "lesson_040/127_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 238.564626,
+      "bytes": 954663,
+      "error": ""
+    },
+    {
+      "index": 128,
+      "lesson": "040",
+      "file": "lesson_040/128_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 23.362086,
+      "bytes": 187498,
+      "error": ""
+    },
+    {
+      "index": 129,
+      "lesson": "040",
+      "file": "lesson_040/129_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 59.260136,
+      "bytes": 237445,
+      "error": ""
+    },
+    {
+      "index": 130,
+      "lesson": "040",
+      "file": "lesson_040/130_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 51.086712,
+      "bytes": 204740,
+      "error": ""
+    },
+    {
+      "index": 131,
+      "lesson": "040",
+      "file": "lesson_040/131_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 58.284898,
+      "bytes": 233579,
+      "error": ""
+    },
+    {
+      "index": 132,
+      "lesson": "040",
+      "file": "lesson_040/132_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 404.587302,
+      "bytes": 1618800,
+      "error": ""
+    },
+    {
+      "index": 133,
+      "lesson": "040",
+      "file": "lesson_040/133_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 122.975692,
+      "bytes": 492295,
+      "error": ""
+    },
+    {
+      "index": 134,
+      "lesson": "040",
+      "file": "lesson_040/134_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 30.095873,
+      "bytes": 241415,
+      "error": ""
+    },
+    {
+      "index": 135,
+      "lesson": "040",
+      "file": "lesson_040/135_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 109.090159,
+      "bytes": 436811,
+      "error": ""
+    },
+    {
+      "index": 136,
+      "lesson": "041",
+      "file": "lesson_041/136_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 216.04127,
+      "bytes": 864593,
+      "error": ""
+    },
+    {
+      "index": 137,
+      "lesson": "041",
+      "file": "lesson_041/137_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 30.885351,
+      "bytes": 247684,
+      "error": ""
+    },
+    {
+      "index": 138,
+      "lesson": "041",
+      "file": "lesson_041/138_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 63.253968,
+      "bytes": 253432,
+      "error": ""
+    },
+    {
+      "index": 139,
+      "lesson": "041",
+      "file": "lesson_041/139_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 68.315918,
+      "bytes": 273703,
+      "error": ""
+    },
+    {
+      "index": 140,
+      "lesson": "041",
+      "file": "lesson_041/140_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 121.675374,
+      "bytes": 487071,
+      "error": ""
+    },
+    {
+      "index": 141,
+      "lesson": "041",
+      "file": "lesson_041/141_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 461.61551,
+      "bytes": 1846901,
+      "error": ""
+    },
+    {
+      "index": 142,
+      "lesson": "041",
+      "file": "lesson_041/142_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 129.895238,
+      "bytes": 519985,
+      "error": ""
+    },
+    {
+      "index": 143,
+      "lesson": "041",
+      "file": "lesson_041/143_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 38.083537,
+      "bytes": 152704,
+      "error": ""
+    },
+    {
+      "index": 144,
+      "lesson": "041",
+      "file": "lesson_041/144_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 108.114921,
+      "bytes": 432841,
+      "error": ""
+    },
+    {
+      "index": 145,
+      "lesson": "042",
+      "file": "lesson_042/145_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 195.42195,
+      "bytes": 782046,
+      "error": ""
+    },
+    {
+      "index": 146,
+      "lesson": "042",
+      "file": "lesson_042/146_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 16.44254,
+      "bytes": 132119,
+      "error": ""
+    },
+    {
+      "index": 147,
+      "lesson": "042",
+      "file": "lesson_042/147_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 68.640998,
+      "bytes": 274957,
+      "error": ""
+    },
+    {
+      "index": 148,
+      "lesson": "042",
+      "file": "lesson_042/148_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 54.383946,
+      "bytes": 217905,
+      "error": ""
+    },
+    {
+      "index": 149,
+      "lesson": "042",
+      "file": "lesson_042/149_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 55.405624,
+      "bytes": 221980,
+      "error": ""
+    },
+    {
+      "index": 150,
+      "lesson": "042",
+      "file": "lesson_042/150_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 485.996463,
+      "bytes": 1944390,
+      "error": ""
+    },
+    {
+      "index": 151,
+      "lesson": "042",
+      "file": "lesson_042/151_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 120.560816,
+      "bytes": 482682,
+      "error": ""
+    },
+    {
+      "index": 152,
+      "lesson": "042",
+      "file": "lesson_042/152_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 34.925624,
+      "bytes": 279867,
+      "error": ""
+    },
+    {
+      "index": 153,
+      "lesson": "042",
+      "file": "lesson_042/153_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 104.353288,
+      "bytes": 417794,
+      "error": ""
+    },
+    {
+      "index": 154,
+      "lesson": "043",
+      "file": "lesson_043/154_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 130.498957,
+      "bytes": 522389,
+      "error": ""
+    },
+    {
+      "index": 155,
+      "lesson": "043",
+      "file": "lesson_043/155_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 14.863583,
+      "bytes": 119371,
+      "error": ""
+    },
+    {
+      "index": 156,
+      "lesson": "043",
+      "file": "lesson_043/156_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 59.167256,
+      "bytes": 237027,
+      "error": ""
+    },
+    {
+      "index": 157,
+      "lesson": "043",
+      "file": "lesson_043/157_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 44.817324,
+      "bytes": 179662,
+      "error": ""
+    },
+    {
+      "index": 158,
+      "lesson": "043",
+      "file": "lesson_043/158_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 49.043356,
+      "bytes": 196589,
+      "error": ""
+    },
+    {
+      "index": 159,
+      "lesson": "043",
+      "file": "lesson_043/159_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 455.764082,
+      "bytes": 1823495,
+      "error": ""
+    },
+    {
+      "index": 160,
+      "lesson": "043",
+      "file": "lesson_043/160_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 105.328526,
+      "bytes": 421765,
+      "error": ""
+    },
+    {
+      "index": 161,
+      "lesson": "043",
+      "file": "lesson_043/161_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 21.922449,
+      "bytes": 176004,
+      "error": ""
+    },
+    {
+      "index": 162,
+      "lesson": "043",
+      "file": "lesson_043/162_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 96.551383,
+      "bytes": 386656,
+      "error": ""
+    },
+    {
+      "index": 163,
+      "lesson": "044",
+      "file": "lesson_044/163_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 187.759365,
+      "bytes": 751430,
+      "error": ""
+    },
+    {
+      "index": 164,
+      "lesson": "044",
+      "file": "lesson_044/164_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 20.389932,
+      "bytes": 163675,
+      "error": ""
+    },
+    {
+      "index": 165,
+      "lesson": "044",
+      "file": "lesson_044/165_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 56.938141,
+      "bytes": 228145,
+      "error": ""
+    },
+    {
+      "index": 166,
+      "lesson": "044",
+      "file": "lesson_044/166_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 41.195011,
+      "bytes": 165138,
+      "error": ""
+    },
+    {
+      "index": 167,
+      "lesson": "044",
+      "file": "lesson_044/167_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 80.761814,
+      "bytes": 323440,
+      "error": ""
+    },
+    {
+      "index": 168,
+      "lesson": "044",
+      "file": "lesson_044/168_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 403.379864,
+      "bytes": 1613889,
+      "error": ""
+    },
+    {
+      "index": 169,
+      "lesson": "044",
+      "file": "lesson_044/169_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 126.969524,
+      "bytes": 508282,
+      "error": ""
+    },
+    {
+      "index": 170,
+      "lesson": "044",
+      "file": "lesson_044/170_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 25.544762,
+      "bytes": 204844,
+      "error": ""
+    },
+    {
+      "index": 171,
+      "lesson": "044",
+      "file": "lesson_044/171_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 107.789841,
+      "bytes": 862920,
+      "error": ""
+    },
+    {
+      "index": 172,
+      "lesson": "045",
+      "file": "lesson_045/172_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 121.210975,
+      "bytes": 970336,
+      "error": ""
+    },
+    {
+      "index": 173,
+      "lesson": "045",
+      "file": "lesson_045/173_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 17.789297,
+      "bytes": 142777,
+      "error": ""
+    },
+    {
+      "index": 174,
+      "lesson": "045",
+      "file": "lesson_045/174_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 64.925805,
+      "bytes": 260119,
+      "error": ""
+    },
+    {
+      "index": 175,
+      "lesson": "045",
+      "file": "lesson_045/175_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 54.383946,
+      "bytes": 217905,
+      "error": ""
+    },
+    {
+      "index": 176,
+      "lesson": "045",
+      "file": "lesson_045/176_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 64.229206,
+      "bytes": 257298,
+      "error": ""
+    },
+    {
+      "index": 177,
+      "lesson": "045",
+      "file": "lesson_045/177_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 459.711474,
+      "bytes": 1839273,
+      "error": ""
+    },
+    {
+      "index": 178,
+      "lesson": "045",
+      "file": "lesson_045/178_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 119.539138,
+      "bytes": 478607,
+      "error": ""
+    },
+    {
+      "index": 179,
+      "lesson": "045",
+      "file": "lesson_045/179_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 20.204172,
+      "bytes": 162212,
+      "error": ""
+    },
+    {
+      "index": 180,
+      "lesson": "045",
+      "file": "lesson_045/180_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 117.867302,
+      "bytes": 943586,
+      "error": ""
+    },
+    {
+      "index": 181,
+      "lesson": "046",
+      "file": "lesson_046/181_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 165.979048,
+      "bytes": 1328318,
+      "error": ""
+    },
+    {
+      "index": 182,
+      "lesson": "046",
+      "file": "lesson_046/182_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 22.154649,
+      "bytes": 177885,
+      "error": ""
+    },
+    {
+      "index": 183,
+      "lesson": "046",
+      "file": "lesson_046/183_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 59.724535,
+      "bytes": 239326,
+      "error": ""
+    },
+    {
+      "index": 184,
+      "lesson": "046",
+      "file": "lesson_046/184_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 73.006349,
+      "bytes": 292406,
+      "error": ""
+    },
+    {
+      "index": 185,
+      "lesson": "046",
+      "file": "lesson_046/185_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 69.569796,
+      "bytes": 278718,
+      "error": ""
+    },
+    {
+      "index": 186,
+      "lesson": "046",
+      "file": "lesson_046/186_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 508.334059,
+      "bytes": 2033729,
+      "error": ""
+    },
+    {
+      "index": 187,
+      "lesson": "046",
+      "file": "lesson_046/187_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 123.207891,
+      "bytes": 493236,
+      "error": ""
+    },
+    {
+      "index": 188,
+      "lesson": "046",
+      "file": "lesson_046/188_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 21.132971,
+      "bytes": 169526,
+      "error": ""
+    },
+    {
+      "index": 189,
+      "lesson": "046",
+      "file": "lesson_046/189_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 113.919909,
+      "bytes": 911821,
+      "error": ""
+    },
+    {
+      "index": 190,
+      "lesson": "047",
+      "file": "lesson_047/190_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 181.861497,
+      "bytes": 1455377,
+      "error": ""
+    },
+    {
+      "index": 191,
+      "lesson": "047",
+      "file": "lesson_047/191_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 16.674739,
+      "bytes": 133999,
+      "error": ""
+    },
+    {
+      "index": 192,
+      "lesson": "047",
+      "file": "lesson_047/192_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 63.300408,
+      "bytes": 253641,
+      "error": ""
+    },
+    {
+      "index": 193,
+      "lesson": "047",
+      "file": "lesson_047/193_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 46.396281,
+      "bytes": 186036,
+      "error": ""
+    },
+    {
+      "index": 194,
+      "lesson": "047",
+      "file": "lesson_047/194_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 66.783401,
+      "bytes": 267538,
+      "error": ""
+    },
+    {
+      "index": 195,
+      "lesson": "047",
+      "file": "lesson_047/195_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 435.051882,
+      "bytes": 1740635,
+      "error": ""
+    },
+    {
+      "index": 196,
+      "lesson": "047",
+      "file": "lesson_047/196_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 126.830204,
+      "bytes": 507760,
+      "error": ""
+    },
+    {
+      "index": 197,
+      "lesson": "047",
+      "file": "lesson_047/197_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 19.414694,
+      "bytes": 155942,
+      "error": ""
+    },
+    {
+      "index": 198,
+      "lesson": "047",
+      "file": "lesson_047/198_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 108.765079,
+      "bytes": 870653,
+      "error": ""
+    },
+    {
+      "index": 199,
+      "lesson": "048",
+      "file": "lesson_048/199_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 85.220045,
+      "bytes": 682362,
+      "error": ""
+    },
+    {
+      "index": 200,
+      "lesson": "048",
+      "file": "lesson_048/200_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 15.696689,
+      "bytes": 126058,
+      "error": ""
+    },
+    {
+      "index": 201,
+      "lesson": "048",
+      "file": "lesson_048/201_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 55.356372,
+      "bytes": 221876,
+      "error": ""
+    },
+    {
+      "index": 202,
+      "lesson": "048",
+      "file": "lesson_048/202_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 41.98449,
+      "bytes": 168377,
+      "error": ""
+    },
+    {
+      "index": 203,
+      "lesson": "048",
+      "file": "lesson_048/203_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 121.118095,
+      "bytes": 484877,
+      "error": ""
+    },
+    {
+      "index": 204,
+      "lesson": "048",
+      "file": "lesson_048/204_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 334.602358,
+      "bytes": 1338767,
+      "error": ""
+    },
+    {
+      "index": 205,
+      "lesson": "048",
+      "file": "lesson_048/205_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 118.84254,
+      "bytes": 475786,
+      "error": ""
+    },
+    {
+      "index": 206,
+      "lesson": "048",
+      "file": "lesson_048/206_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 28.516916,
+      "bytes": 228667,
+      "error": ""
+    },
+    {
+      "index": 207,
+      "lesson": "048",
+      "file": "lesson_048/207_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 116.053333,
+      "bytes": 928958,
+      "error": ""
+    },
+    {
+      "index": 208,
+      "lesson": "049",
+      "file": "lesson_049/208_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 168.393923,
+      "bytes": 1347753,
+      "error": ""
+    },
+    {
+      "index": 209,
+      "lesson": "049",
+      "file": "lesson_049/209_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 26.148481,
+      "bytes": 209650,
+      "error": ""
+    },
+    {
+      "index": 210,
+      "lesson": "049",
+      "file": "lesson_049/210_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 61.535692,
+      "bytes": 492817,
+      "error": ""
+    },
+    {
+      "index": 211,
+      "lesson": "049",
+      "file": "lesson_049/211_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 50.761633,
+      "bytes": 406718,
+      "error": ""
+    },
+    {
+      "index": 212,
+      "lesson": "049",
+      "file": "lesson_049/212_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 150.375238,
+      "bytes": 1203557,
+      "error": ""
+    },
+    {
+      "index": 213,
+      "lesson": "049",
+      "file": "lesson_049/213_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 533.31873,
+      "bytes": 4267198,
+      "error": ""
+    },
+    {
+      "index": 214,
+      "lesson": "049",
+      "file": "lesson_049/214_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 90.792834,
+      "bytes": 726875,
+      "error": ""
+    },
+    {
+      "index": 215,
+      "lesson": "049",
+      "file": "lesson_049/215_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 31.953469,
+      "bytes": 256253,
+      "error": ""
+    },
+    {
+      "index": 216,
+      "lesson": "049",
+      "file": "lesson_049/216_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 96.830023,
+      "bytes": 775149,
+      "error": ""
+    },
+    {
+      "index": 217,
+      "lesson": "050",
+      "file": "lesson_050/217_单词.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 145.684807,
+      "bytes": 1165941,
+      "error": ""
+    },
+    {
+      "index": 218,
+      "lesson": "050",
+      "file": "lesson_050/218_文型.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 20.343492,
+      "bytes": 163257,
+      "error": ""
+    },
+    {
+      "index": 219,
+      "lesson": "050",
+      "file": "lesson_050/219_例文.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 55.544943,
+      "bytes": 444961,
+      "error": ""
+    },
+    {
+      "index": 220,
+      "lesson": "050",
+      "file": "lesson_050/220_会话.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 53.455147,
+      "bytes": 428243,
+      "error": ""
+    },
+    {
+      "index": 221,
+      "lesson": "050",
+      "file": "lesson_050/221_练习A.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 97.480181,
+      "bytes": 780373,
+      "error": ""
+    },
+    {
+      "index": 222,
+      "lesson": "050",
+      "file": "lesson_050/222_练习B.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 372.868844,
+      "bytes": 2983436,
+      "error": ""
+    },
+    {
+      "index": 223,
+      "lesson": "050",
+      "file": "lesson_050/223_练习C.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 100.173696,
+      "bytes": 801898,
+      "error": ""
+    },
+    {
+      "index": 224,
+      "lesson": "050",
+      "file": "lesson_050/224_问题1.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 27.727438,
+      "bytes": 222398,
+      "error": ""
+    },
+    {
+      "index": 225,
+      "lesson": "050",
+      "file": "lesson_050/225_问题2.mp3",
+      "ok": true,
+      "codec": "mp3",
+      "duration": 110.297596,
+      "bytes": 882982,
+      "error": ""
+    }
+  ]
+}

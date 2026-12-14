@@ -1,10 +1,11 @@
-"""ESP-Claw HTTP file and application manager for /apps/minna_nihongo."""
+"""ESP-Claw HTTP file and application manager for /apps/minna_nihongo_2."""
 from __future__ import annotations
 
 import argparse
 import base64
 import datetime as dt
 import hashlib
+import http.client
 import json
 import os
 from pathlib import Path
@@ -19,7 +20,7 @@ import urllib.request
 from discovery import LOCAL_HTTP, _resolver, resolve_host
 
 ROOT = Path(__file__).resolve().parents[1]
-REMOTE = '/apps/minna_nihongo'
+REMOTE = '/apps/minna_nihongo_2'
 BADGE_BRIDGE_CFG = Path('/Users/wuhao/LocalProjects/Codex/macmini/ESP32 in macmini/bridge.local.json')
 
 
@@ -44,11 +45,12 @@ def request(path: str, data=None, method: str = 'GET', content_type: str | None 
         raise
 
 
-OWN_MAIN = '/nand/apps/minna_nihongo/scripts/main.lua'
+OWN_MAIN = '/nand/apps/minna_nihongo_2/scripts/main.lua'
 MAX_LUA_SLOTS = 4
 # Foreground UI entry scripts, keyed by their FULL on-device path (never matched by suffix/substring).
 FOREGROUND_UIS = {
     OWN_MAIN: 'minna',
+    '/nand/apps/minna_nihongo/scripts/main.lua': 'minna1',
     '/nand/apps/ai_mac_mini/scripts/main.lua': 'mini',
     '/nand/apps/ai_badge/scripts/main.lua': 'air',
     '/nand/apps/pomodoro_clock/scripts/main.lua': 'pomodoro',
@@ -70,7 +72,7 @@ def _mini_token() -> str:
 
 def control(action: str, **extra) -> dict:
     return json.loads(
-        request('/api/lua/minna_nihongo/control', {'token': _minna_token(), 'action': action, **extra}, 'POST')
+        request('/api/lua/minna_nihongo_2/control', {'token': _minna_token(), 'action': action, **extra}, 'POST')
     )
 
 
@@ -306,15 +308,38 @@ def ensure_start(explicit: bool = False) -> dict:
     return {**out, 'ok': bool(out.get('ok')) and running, 'state': 'started' if running else 'start_not_confirmed'}
 
 
+def _paced_upload(path: str, body: bytes, timeout: float = 45.0, chunk_size: int = 2048, delay_sec: float = 0.04) -> dict:
+    host = resolve_host()
+    conn = http.client.HTTPConnection(host, 80, timeout=timeout)
+    try:
+        conn.putrequest('POST', path)
+        conn.putheader('Content-Type', 'application/octet-stream')
+        conn.putheader('Content-Length', str(len(body)))
+        conn.putheader('Connection', 'close')
+        conn.endheaders()
+        if len(body) <= 16384:
+            conn.send(body)
+        else:
+            for off in range(0, len(body), chunk_size):
+                conn.send(body[off : off + chunk_size])
+                time.sleep(delay_sec)
+        resp = conn.getresponse()
+        raw = resp.read()
+        if resp.status >= 400:
+            raise urllib.error.HTTPError('http://' + host + path, resp.status, resp.reason, resp.headers, None)
+        return json.loads(raw)
+    except OSError:
+        _resolver.invalidate()
+        raise
+    finally:
+        conn.close()
+
+
 def upload_clip(mp3_bytes: bytes) -> bool:
-    out = json.loads(
-        request(
-            '/api/files/upload?' + urllib.parse.urlencode({'path': REMOTE + '/clip.mp3'}),
-            mp3_bytes,
-            'POST',
-            'application/octet-stream',
-            timeout=20.0,
-        )
+    out = _paced_upload(
+        '/api/files/upload?' + urllib.parse.urlencode({'path': REMOTE + '/clip.mp3'}),
+        mp3_bytes,
+        timeout=30.0,
     )
     return bool(out.get('ok'))
 
@@ -326,13 +351,13 @@ def upload() -> None:
     (ROOT / 'evidence').mkdir(exist_ok=True)
     lessons_dir = ROOT / 'app/lessons'
     lessons_dir.mkdir(parents=True, exist_ok=True)
-    for lnum in range(1, 26):
+    for lnum in range(26, 51):
         bundle = build_lesson_bundle(lesson_num=lnum)
         (lessons_dir / f'L{lnum:02d}.json').write_text(
             json.dumps(bundle, ensure_ascii=False) + '\n', encoding='utf-8'
         )
 
-    snapshot = build_device_snapshot(lesson_num=6, flash_cat='vocab', quiz_mode='fill_blank')
+    snapshot = build_device_snapshot(lesson_num=26, flash_cat='vocab', quiz_mode='fill_blank')
     (ROOT / 'app/snapshot.json').write_text(json.dumps(snapshot, ensure_ascii=False) + '\n', encoding='utf-8')
     (ROOT / 'evidence/latest.json').write_text(
         json.dumps(snapshot, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'
@@ -345,7 +370,28 @@ def upload() -> None:
             raise
         existing = None
 
+    def read_remote(path: str, timeout: float = 20.0, attempts: int = 4) -> bytes:
+        for attempt in range(attempts):
+            try:
+                return request(path, timeout=timeout)
+            except urllib.error.HTTPError:
+                raise
+            except Exception:
+                if attempt == attempts - 1:
+                    raise
+                time.sleep(0.6)
+        raise RuntimeError(f'Failed to read {path}')
+
+    has_remote_main = False
     if existing:
+        try:
+            read_remote('/files' + REMOTE + '/scripts/main.lua', timeout=8.0, attempts=2)
+            has_remote_main = True
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise
+
+    if has_remote_main:
         backup = ROOT / 'backups' / dt.datetime.now().strftime('%Y%m%d-%H%M%S')
 
         def copy(directory, listing):
@@ -357,16 +403,16 @@ def upload() -> None:
                 else:
                     p = backup / target[len(REMOTE) + 1 :]
                     p.parent.mkdir(parents=True, exist_ok=True)
-                    p.write_bytes(request('/files' + target))
+                    p.write_bytes(read_remote('/files' + target))
                     if p.name == 'config.json':
                         p.chmod(0o600)
 
         copy(REMOTE, existing)
         print('Backed up existing package:', backup)
 
-    stopped = stop_app()
-    if not stopped.get('ok'):
-        raise RuntimeError(f'Deploy aborted, own UI stop not confirmed: {stopped}')
+        stopped = stop_app()
+        if not stopped.get('ok'):
+            raise RuntimeError(f'Deploy aborted, own UI stop not confirmed: {stopped}')
 
     for directory in [REMOTE, REMOTE + '/scripts', REMOTE + '/assets', REMOTE + '/lessons']:
         assert json.loads(request('/api/files/mkdir', {'path': directory, 'recursive': True}, 'POST')).get('ok')
@@ -378,7 +424,7 @@ def upload() -> None:
         rel = p.relative_to(ROOT / 'app').as_posix()
         if existing and rel == 'config.json':
             try:
-                current = json.loads(request('/files' + REMOTE + '/config.json'))
+                current = json.loads(read_remote('/files' + REMOTE + '/config.json', timeout=12.0, attempts=2))
                 if current.get('token') == json.loads(p.read_text(encoding='utf-8'))['token']:
                     continue
             except Exception:
@@ -386,31 +432,37 @@ def upload() -> None:
         target = REMOTE + '/' + rel
         body = p.read_bytes()
         try:
-            if request('/files' + target, timeout=8.0) == body:
+            if read_remote('/files' + target, timeout=25.0, attempts=4) == body:
+                print(f'  cached {target} ({len(body)} B)', flush=True)
                 evidence.append({'path': target, 'bytes': len(body), 'sha256': hashlib.sha256(body).hexdigest(), 'cached': True})
                 continue
         except Exception:
             pass
+        if len(body) > 90000:
+            raise RuntimeError(f'Large file {target} ({len(body)} B) exceeds single-POST limit and was not cached')
         for attempt in range(3):
             try:
-                out = json.loads(
-                    request(
-                        '/api/files/upload?' + urllib.parse.urlencode({'path': target}),
-                        body,
-                        'POST',
-                        'application/octet-stream',
-                        timeout=25.0,
-                    )
+                out = _paced_upload(
+                    '/api/files/upload?' + urllib.parse.urlencode({'path': target}),
+                    body,
+                    timeout=45.0,
                 )
                 assert out.get('ok'), out
                 break
             except Exception:
+                try:
+                    if read_remote('/files' + target, timeout=12.0, attempts=2) == body:
+                        break
+                except Exception:
+                    pass
                 if attempt == 2:
                     raise
                 time.sleep(0.5)
-        assert request('/files' + target) == body, target
+        time.sleep(0.15)
+        assert read_remote('/files' + target, timeout=20.0, attempts=4) == body, target
+        print(f'  uploaded {target} ({len(body)} B)', flush=True)
         evidence.append({'path': target, 'bytes': len(body), 'sha256': hashlib.sha256(body).hexdigest()})
-        time.sleep(0.05)
+        time.sleep(0.25)
 
     # Upload initial clip.mp3 so ESP32 audio verification and immediate playback work out of the box
     seed_mp3 = synthesize_japanese_mp3('皆の日本語、始めましょう。')
@@ -469,11 +521,11 @@ class WebIM:
 
 
 def bootstrap() -> None:
-    """Start ONLY minna_nihongo_receiver. Never stops, pauses or replaces any other app's task."""
+    """Start ONLY minna_nihongo_2_receiver. Never stops, pauses or replaces any other app's task."""
     host = resolve_host()
 
     def receiver_id():
-        result = control('job', id='minna_nihongo_receiver')
+        result = control('job', id='minna_nihongo_2_receiver')
         out = result.get('result') or ''
         match = re.search(r'^job_id=(\w+)', out)
         return match.group(1) if match and 'status=running' in out else None
@@ -491,12 +543,12 @@ def bootstrap() -> None:
             return False
 
     ws = WebIM(host)
-    chat = 'esp-minna-nihongo-install'
+    chat = 'esp-minna-nihongo-2-install'
     prompt = (
-        '安装独立应用 大家的日语（minna_nihongo），保留 ai_mac_mini、ai_badge 与 pomodoro_clock 的所有文件与正在运行的任务。'
+        '安装独立应用 大家的日语初级二（minna_nihongo_2），保留第一册 minna_nihongo、ai_mac_mini、ai_badge 与 pomodoro_clock 的所有文件与正在运行的任务。'
         '严禁停止或替换任何其他应用的任务；若4个Lua异步任务槽位已满，不要做任何改动，直接回复“槽位已满”。'
-        '有空闲槽位时，使用 lua_run_script_async 启动 /nand/apps/minna_nihongo/scripts/receiver.lua，'
-        'name 与 exclusive 都是 minna_nihongo_receiver，replace=false，timeout_ms=0，log_bytes=4096。'
+        '有空闲槽位时，使用 lua_run_script_async 启动 /nand/apps/minna_nihongo_2/scripts/receiver.lua，'
+        'name 与 exclusive 都是 minna_nihongo_2_receiver，replace=false，timeout_ms=0，log_bytes=4096。'
         '无需编写或修改脚本，文件已经上传且校验。启动后用 lua_get_async_job 核实 running 并回复结果。'
     )
     print(request('/api/webim/send', {'chat_id': chat, 'text': prompt}, 'POST').decode('utf-8', errors='ignore'))
@@ -521,8 +573,8 @@ def bootstrap() -> None:
     finally:
         ws.close()
     (ROOT / 'evidence/bootstrap.json').write_text(json.dumps(messages, ensure_ascii=False, indent=2), encoding='utf-8')
-    assert ready(), 'minna_nihongo_receiver did not start; inspect native job status'
-    print(request('/api/lua/minna_nihongo/status').decode('utf-8', errors='ignore'))
+    assert ready(), 'minna_nihongo_2_receiver did not start; inspect native job status'
+    print(request('/api/lua/minna_nihongo_2/status').decode('utf-8', errors='ignore'))
 
 
 if __name__ == '__main__':
@@ -554,7 +606,7 @@ if __name__ == '__main__':
     elif args.action == 'bootstrap':
         bootstrap()
     elif args.action == 'status':
-        print(request('/api/lua/minna_nihongo/status').decode('utf-8', errors='ignore'))
+        print(request('/api/lua/minna_nihongo_2/status').decode('utf-8', errors='ignore'))
     elif args.action == 'discover':
         print(json.dumps({'ok': True, 'device_host': resolve_host(force=True)}, ensure_ascii=False))
     elif args.action == 'ensure-start':

@@ -26,7 +26,7 @@ def repair_reviews(student_id: str) -> dict:
     for name in ("review_queue.json", "error_log.csv", "interaction_log.jsonl", "mastery.json", "progress.json"):
         if (directory / name).exists():
             shutil.copy2(directory / name, backup / name)
-    rows = [r for n in range(1, 26) for r in dataset.load_lesson_sentences(str(n))]
+    rows = [r for n in range(26, 51) for r in dataset.load_lesson_sentences(str(n))]
     logs = dataset._student_interactions(student_id)
     recovered = quarantined = 0
     for item in queue:
@@ -51,7 +51,7 @@ def build(student_id: str, *, lesson_dir: Path | None = None, include_student_re
     report = {"content_version": CONTENT_VERSION, "lessons": [], "warnings": []}
     lesson_dir = lesson_dir or ROOT / "app/lessons"
     lesson_dir.mkdir(parents=True, exist_ok=True)
-    for number in range(1, 26):
+    for number in range(26, 51):
         lid = f"{number:03d}"
         rows = dataset.load_lesson_sentences(lid)
         bundle = dataset.build_lesson_bundle(number, student_id=student_id,
@@ -87,19 +87,19 @@ def build(student_id: str, *, lesson_dir: Path | None = None, include_student_re
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--student", default="default_student")
+    parser.add_argument("--student", default="minna2_default_student")
     parser.add_argument("--repair-reviews", action="store_true")
     parser.add_argument("--public-output", type=Path, metavar="DIR",
                         help="Write shareable lesson bundles to DIR, without student history")
     args = parser.parse_args()
-    if args.public_output and (args.repair_reviews or args.student != "default_student"):
+    if args.public_output and (args.repair_reviews or args.student != "minna2_default_student"):
         parser.error("--public-output cannot be combined with private student options")
     repair = repair_reviews(args.student) if args.repair_reviews else None
     report = build(args.student, lesson_dir=args.public_output,
                    include_student_reviews=not bool(args.public_output))
     if repair:
         report["review_repair"] = repair
-    output = ROOT / "evidence/grounded-20261024"
+    output = ROOT / "evidence/minna2-20261214"
     output.mkdir(parents=True, exist_ok=True)
     if not args.public_output:
         (output / "audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")

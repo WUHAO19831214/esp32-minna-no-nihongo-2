@@ -1,0 +1,10 @@
+{
+  "name": "minna-no-nihongo-elementary-2",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Standalone Elementary 2 ESP32 and offline web companion, lessons 26-50",
+  "scripts": {
+    "dev": "python3 host/bridge.py --web-only",
+    "test": "python3 -m unittest discover -s tests -p 'test_*.py'"
+  }
+}

@@ -75,7 +75,7 @@ def main():
     after = foreground_state()
     assert after["reachable"] and after["slots_used"] <= 4
     assert not any(j["path"] == OWN_MAIN for j in after["jobs"]), "Deploy must not activate the Japanese UI"
-    evidence = ROOT / "evidence/grounded-20261024"
+    evidence = ROOT / "evidence/minna2-20261214"
     evidence.mkdir(parents=True, exist_ok=True)
     report = {"ok": True, "backup": str(backup), "files": manifest,
               "before": state, "after": after}

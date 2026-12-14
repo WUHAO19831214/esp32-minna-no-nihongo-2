@@ -6,65 +6,44 @@ end
 
 function M.default_data()
   local vocab_cards={
-    {type="vocab",tag="L06 词汇 · 动词",front="読みます",sub="假名: よみます",back="读",detail="読みます (よみます)",speak="読みます"},
-    {type="vocab",tag="L06 词汇 · 动词",front="買います",sub="假名: かいます",back="买",detail="買います (かいます)",speak="買います"},
-    {type="vocab",tag="L06 词汇 · 副词",front="一緒に",sub="假名: いっしょに",back="一起",detail="一緒に (いっしょに)",speak="一緒に"}
+    {type="vocab",tag="L26 词汇 · 名词",front="旅行",sub="假名: りょこう",back="旅行",detail="旅行 (りょこう)",speak="旅行"},
+    {type="vocab",tag="L26 词汇 · 名词",front="生け花",sub="假名: いけばな",back="插花",detail="生け花 (いけばな)",speak="生け花"},
+    {type="vocab",tag="L26 词汇 · 动词",front="紹介します",sub="假名: しょうかいします",back="介绍",detail="紹介します (しょうかいします)",speak="紹介します"}
   }
   local gram_cards={
-    {type="grammar",tag="L06 语法 · 动作对象",front="名詞を動詞",sub="わたしは本を読みます。",back="用助词「を」表示他动词的直接宾语。",detail="わたしは本を読みます。",speak="わたしは本を読みます。"}
+    {type="grammar",tag="L26 语法 · 说明情况",front="普通形＋んです",sub="あしたから旅行なんです。",back="用「んです」说明情况、理由或背景。",detail="あしたから旅行なんです。",speak="あしたから旅行なんです。"}
   }
   local sent_cards={
-    {type="sentence",tag="L06 例句 · 动作对象",front="わたしは本を読みます。",sub="名詞を動詞",back="我读书。",detail="句型: 名詞を動詞",speak="わたしは本を読みます。"}
+    {type="sentence",tag="L26 例句 · 说明情况",front="あしたから旅行なんです。",sub="普通形＋んです",back="我从明天开始要去旅行。",detail="句型: 普通形＋んです",speak="あしたから旅行なんです。"}
   }
   local default_quizzes={
     {
-      mode="fill_blank",
-      mode_label="填空练习",
-      lesson="006",
-      prompt="わたしは本（　）読みます。",
-      hint="我读书。",
-      options={"を","へ","に"},
-      correct=1,
-      target_label="动作对象",
-      explanation="他动词宾语用助词「を」表示。",
-      speak="わたしは本を読みます。"
+      mode="fill_blank",mode_label="填空练习",lesson="026",
+      prompt="あしたから旅行（　）です。",hint="我从明天开始要去旅行。",
+      options={"なん","の","こと"},correct=1,target_label="说明情况",
+      explanation="说明情况使用「旅行なんです」。",speak="あしたから旅行なんです。"
     },
     {
-      mode="correction",
-      mode_label="纠错重写",
-      lesson="006",
-      prompt="改错: 京都を行きます。",
-      hint="原意: 去京都。",
-      options={"京都へ行きます。","京都を行きます。","京都でます。"},
-      correct=1,
-      target_label="移动方向",
-      explanation="移动方向终点使用助词「へ」而非「を」。",
-      speak="京都へ行きます。"
+      mode="correction",mode_label="纠错重写",lesson="026",
+      prompt="改错: あしたから旅行です。",hint="原意: 我从明天开始要去旅行。",
+      options={"あしたから旅行なんです。","あしたから旅行です。","あしたから旅行ます。"},correct=1,
+      target_label="说明情况",explanation="教材表达是「あしたから旅行なんです」。",speak="あしたから旅行なんです。"
     }
   }
   return {
-    lesson=6,
-    flash_cat="vocab",
-    quiz_mode="fill_blank",
+    lesson=26,flash_cat="vocab",quiz_mode="fill_blank",
     cards_by_cat={vocab=vocab_cards,grammar=gram_cards,sentence=sent_cards},
     quizzes_by_mode={fill_blank=default_quizzes,correction=default_quizzes,translate_zh_to_ja=default_quizzes,review=default_quizzes},
-    cards=vocab_cards,
-    quizzes=default_quizzes,
+    cards=vocab_cards,quizzes=default_quizzes,
     tracks={
-      {index=52,title="052 第六课单词",section="单词",duration=224},
-      {index=53,title="053 第六课文型",section="文型",duration=26},
-      {index=54,title="054 第六课例文",section="例文",duration=51},
-      {index=55,title="055 第六课会话",section="会话",duration=39},
-      {index=56,title="056 第六课练习A",section="练习A",duration=96}
+      {index=1,title="001 第二十六课单词",section="单词",duration=232},
+      {index=2,title="002 第二十六课文型",section="文型",duration=16},
+      {index=3,title="003 第二十六课例文",section="例文",duration=61},
+      {index=4,title="004 第二十六课会话",section="会话",duration=45},
+      {index=5,title="005 第二十六课练习A",section="练习A",duration=112}
     },
-    summary={
-      total_interactions=33,
-      accuracy=100,
-      mastered_labels=3,
-      pending_reviews=0,
-      gnn_focus="判断句",
-      gnn_action="先复习核心句型，再做3道替换练习"
-    }
+    summary={total_interactions=0,accuracy=100,mastered_labels=0,pending_reviews=0,
+      gnn_focus="普通形＋んです",gnn_action="先学习第26课文型，再做3道练习"}
   }
 end
 
@@ -72,7 +51,7 @@ function M.new()
   return {
     page=1,
     prev_page=1,
-    lesson=6,
+    lesson=26,
     flash_cat="vocab",
     card_index=1,
     card_flipped=false,
@@ -205,7 +184,7 @@ end
 
 function M.apply_lesson_bundle(s,b)
   if type(b)~="table" then return false end
-  if type(b.lesson)=="number" and b.lesson>=1 and b.lesson<=25 then
+  if type(b.lesson)=="number" and b.lesson>=26 and b.lesson<=50 then
     s.lesson=math.floor(b.lesson)
   end
   if type(b.cards_by_cat)=="table" then s.data.cards_by_cat=b.cards_by_cat end
@@ -225,7 +204,7 @@ function M.feed(s,d,now)
   if not M.validate(d) then return false end
   s.last_feed=now
   local changed=false
-  if type(d.lesson)=="number" and d.lesson>=1 and d.lesson<=25 and not d.heartbeat then
+  if type(d.lesson)=="number" and d.lesson>=26 and d.lesson<=50 and not d.heartbeat then
     local new_l=math.floor(d.lesson)
     if s.lesson~=new_l then
       s.lesson=new_l
@@ -397,14 +376,14 @@ function M.handle_tap(s,x,y,now)
         return "audio",make_audio_event(s,now)
       end
     elseif x>=10 and x<=54 then
-      s.lesson=s.lesson>1 and (s.lesson-1) or 25
+      s.lesson=s.lesson>26 and (s.lesson-1) or 50
       s.card_index=1;s.card_flipped=false;s.quiz_index=1;s.quiz_selected=0;s.track_slot=1;s.playing=false;s.ab_state="off";s.play_base_sec=0
       s.data_seq=(s.data_seq or 0)+1
       return "lesson",{type="select_lesson",lesson=s.lesson,flash_cat=s.flash_cat,quiz_mode=s.quiz_mode}
     elseif x>=55 and x<=150 then
       s.page=4;return "tab"
     elseif x>=151 and x<=196 then
-      s.lesson=s.lesson<25 and (s.lesson+1) or 1
+      s.lesson=s.lesson<50 and (s.lesson+1) or 26
       s.card_index=1;s.card_flipped=false;s.quiz_index=1;s.quiz_selected=0;s.track_slot=1;s.playing=false;s.ab_state="off";s.play_base_sec=0
       s.data_seq=(s.data_seq or 0)+1
       return "lesson",{type="select_lesson",lesson=s.lesson,flash_cat=s.flash_cat,quiz_mode=s.quiz_mode}
@@ -575,13 +554,13 @@ function M.handle_tap(s,x,y,now)
     end
   end
 
-  -- Page 4: 5x5 Lesson Grid (选课 L01-L25)
+  -- Page 4: 5x5 Lesson Grid (初级2 L26-L50)
   if s.page==4 then
     if y>=58 and y<=298 and x>=18 and x<=462 then
-      local col=clamp(math.floor((x-20)/88),0,4)
-      local row=clamp(math.floor((y-58)/48),0,4)
-      local chosen=row*5+col+1
-      if chosen>=1 and chosen<=25 then
+      local col=clamp(math.floor((x-20)/89),0,4)
+      local row=clamp(math.floor((y-58)/47),0,4)
+      local chosen=row*5+col+26
+      if chosen>=26 and chosen<=50 then
         s.lesson=chosen
         s.card_index=1;s.card_flipped=false;s.quiz_index=1;s.quiz_selected=0;s.track_slot=1;s.playing=false;s.ab_state="off";s.play_base_sec=0
         s.page=1
@@ -822,7 +801,7 @@ function M.buttons(s,left_level,right_level,now)
       action="volume"
       event={type="volume_change",volume=s.volume,slow_tts=s.slow_tts,playing=s.playing,audio_target=s.audio_target}
     else
-      s.lesson=s.lesson<25 and (s.lesson+1) or 1
+      s.lesson=s.lesson<50 and (s.lesson+1) or 26
       s.card_index=1;s.card_flipped=false;s.quiz_index=1;s.quiz_selected=0;s.track_slot=1;s.playing=false;s.ab_state="off";s.play_base_sec=0
       s.data_seq=(s.data_seq or 0)+1
       action="lesson";event={type="select_lesson",lesson=s.lesson,flash_cat=s.flash_cat,quiz_mode=s.quiz_mode}

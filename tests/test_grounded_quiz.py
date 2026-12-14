@@ -16,7 +16,7 @@ from quiz_bank import make_question, resolve_review, validate_question
 from textbook_parser.grounded_exercises import answer_variants, grammar_target
 
 
-def row(sentence, lesson="013", meaning="我想吃寿司。"):
+def row(sentence, lesson="026", meaning="我想吃寿司。"):
     return dict(sentence=sentence, lesson=lesson, meaning=meaning, label="动作愿望", pattern="たいです")
 
 
@@ -48,8 +48,39 @@ class GroundedQuizTests(unittest.TestCase):
         item["correct_sentence"] = "わたしにすしへ食べたいです。"
         self.assertIsNone(resolve_review(item, [row(source)], []))
 
+    def test_elementary2_correction_rules_preserve_the_textbook_source(self):
+        sources = [
+            "あしたから旅行なんです。",
+            "生け花を習いたいんですが、いい先生を紹介していただけませんか。",
+            "ごみはどこに出したらいいですか。",
+            "1週間しか休めません。",
+            "山がはっきり見えます。",
+            "音楽を聞きながら食事します。",
+            "電車に傘を忘れてしまいました。",
+            "窓が閉まっています。",
+            "今の電車に忘れ物をしてしまったんですが……。",
+            "交番に町の地図がはってあります。",
+            "旅行のまえに、インターネットでいろいろ調べておきます。",
+            "はさみを使ったら、元の所に戻しておいてください。",
+            "壁に花や動物の絵がかいてあるんです。",
+            "家族と温泉に行こうと思っています。",
+            "国へ帰っても、日本語の勉強を続けるつもりです。",
+            "来週の金曜日に帰る予定です。",
+            "毎日運動したほうがいいです。",
+            "約束の時間に間に合わないかもしれません。",
+            "あしたは雨が降るでしょう。",
+            "立入禁止は入るなという意味です。",
+            "30分ぐらいで戻ると言っていました。",
+        ]
+        for source in sources:
+            q = make_question(row(source), "correction", random.Random(2))
+            self.assertIsNotNone(q, source)
+            validate_question(q)
+            self.assertEqual(q["answer_sentence"], source)
+            self.assertNotEqual(q["wrong_sentence"], source)
+
     def test_every_lesson_has_repeatable_source_backed_complete_options(self):
-        for n in range(1, 26):
+        for n in range(26, 51):
             source = {r["sentence"] for r in dataset.load_lesson_sentences(str(n))}
             for mode in ("fill_blank", "correction", "translate_zh_to_ja", "review"):
                 questions = dataset.generate_quiz_pack(str(n), mode)
@@ -73,45 +104,47 @@ class GroundedQuizTests(unittest.TestCase):
     def test_stale_event_does_not_fall_back_to_question_index(self):
         q = make_question(row("わたしはすしを食べたいです。"), "fill_blank", random.Random(1))
         snapshot = {"quizzes_by_mode": {"fill_blank": [q]}}
-        event = dict(lesson=13, quiz_mode="fill_blank", quiz_index=1)
+        event = dict(lesson=26, quiz_mode="fill_blank", quiz_index=1)
         self.assertIsNone(dataset.resolve_quiz_event(event, snapshot))
         event["question_id"] = q["question_id"]
         self.assertEqual(dataset.resolve_quiz_event(event, snapshot), q)
-        event["lesson"] = 6
+        event["lesson"] = 27
         self.assertIsNone(dataset.resolve_quiz_event(event, snapshot))
 
     def test_record_and_review_cycle_in_temporary_profile(self):
         import app.student_profile as profile
         import app.review_manager as review
+        source = "わたしはすしを食べたいです。"
         with tempfile.TemporaryDirectory() as tmp, \
              patch.object(profile, "DATA_DIR", Path(tmp)), \
              patch.object(profile, "STUDENTS_DIR", Path(tmp) / "students"), \
-             patch.object(dataset, "STUDENTS_DIR", Path(tmp) / "students"):
+             patch.object(dataset, "STUDENTS_DIR", Path(tmp) / "students"), \
+             patch.object(dataset, "load_lesson_sentences", return_value=[row(source)]):
             q = make_question(row("わたしはすしを食べたいです。"), "fill_blank", random.Random(1))
             wrong = next(i for i in range(1, 4) if i != q["correct"])
-            result = dataset.record_quiz_submission("test", "013", q, wrong)
+            result = dataset.record_quiz_submission("test", "026", q, wrong)
             self.assertTrue(result["ok"], result)
             queue_path = Path(tmp) / "students/test/review_queue.json"
             queue = json.loads(queue_path.read_text())
             self.assertEqual(queue[0]["correct_sentence"], q["source_sentence"])
             self.assertEqual(queue[0]["question_id"], q["question_id"])
-            qs = dataset.generate_quiz_pack("13", "review", student_id="test")
+            qs = dataset.generate_quiz_pack("26", "review", student_id="test")
             rq = qs[0]
             self.assertEqual(rq["review_error_id"], queue[0]["error_id"])
-            self.assertTrue(dataset.record_quiz_submission("test", "013", rq, rq["correct"])["ok"])
+            self.assertTrue(dataset.record_quiz_submission("test", "026", rq, rq["correct"])["ok"])
             self.assertEqual(len(json.loads(queue_path.read_text())), 1)
             self.assertEqual(json.loads(queue_path.read_text())[0]["correct_review_count"], 1)
-            repeated = dataset.record_quiz_submission("test", "013", rq, rq["correct"])
+            repeated = dataset.record_quiz_submission("test", "026", rq, rq["correct"])
             self.assertFalse(repeated["recorded"])
             self.assertEqual(json.loads(queue_path.read_text())[0]["correct_review_count"], 1)
             mastery = json.loads((queue_path.parent / "mastery.json").read_text())
             self.assertEqual(mastery[rq["target_label"]]["total_count"], 2)
             self.assertEqual(mastery[rq["target_label"]]["correct_count"], 1)
             self.assertEqual(mastery[rq["target_label"]]["error_count"], 1)
-            self.assertFalse(dataset.record_quiz_submission("test", "006", q, wrong)["ok"])
+            self.assertFalse(dataset.record_quiz_submission("test", "027", q, wrong)["ok"])
             tampered = copy.deepcopy(q)
             tampered["correct"] = wrong
-            self.assertFalse(dataset.record_quiz_submission("test", "013", tampered, wrong)["ok"])
+            self.assertFalse(dataset.record_quiz_submission("test", "026", tampered, wrong)["ok"])
 
 
 if __name__ == "__main__":

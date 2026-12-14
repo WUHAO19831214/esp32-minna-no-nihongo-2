@@ -21,13 +21,14 @@ with mock.patch('audio_engine.get_bt_status', return_value={'name': 'x', 'connec
     import bridge  # noqa: E402
 import device  # noqa: E402
 
-MINNA_RECEIVER = '/nand/apps/minna_nihongo/scripts/receiver.lua'
+MINNA_RECEIVER = '/nand/apps/minna_nihongo_2/scripts/receiver.lua'
 MINI_RECEIVER = '/nand/apps/ai_mac_mini/scripts/receiver.lua'
 MINI_UI = device.MINI_MAIN
 MINI_IND = '/nand/apps/ai_mac_mini/scripts/indicator_worker.lua'
 AIR_RECEIVER = '/nand/apps/ai_badge/scripts/receiver.lua'
 AIR_IND = '/nand/apps/ai_badge/scripts/indicator_worker.lua'
 OWN_UI = device.OWN_MAIN
+MINNA1_UI = '/nand/apps/minna_nihongo/scripts/main.lua'
 
 
 def http_error(code: int, url: str = 'http://fake') -> urllib.error.HTTPError:
@@ -71,11 +72,11 @@ class FakeDevice:
         if path.startswith('/api/files/upload'):
             self.mutations.append(('upload', path))
             return b'{"ok":true}'
-        if path == '/api/lua/minna_nihongo/feed':
+        if path == '/api/lua/minna_nihongo_2/feed':
             if not self.has(MINNA_RECEIVER):
                 raise http_error(404, path)
             return b'{"ok":true}'
-        route = {'/api/lua/minna_nihongo/control': MINNA_RECEIVER, '/api/lua/ai_mac_mini/control': MINI_RECEIVER}.get(path)
+        route = {'/api/lua/minna_nihongo_2/control': MINNA_RECEIVER, '/api/lua/ai_mac_mini/control': MINI_RECEIVER}.get(path)
         if route is None:
             raise AssertionError(f'unexpected request {path}')
         if not self.has(route):
@@ -138,6 +139,19 @@ class CoexistenceTests(unittest.TestCase):
         mock.patch.object(bridge, 'bootstrap', fake.bootstrap).start()
         return fake
 
+    def test_second_volume_identifiers_are_independent(self):
+        import json
+        launcher = json.loads((ROOT / 'app/launcher.json').read_text(encoding='utf-8'))
+        self.assertEqual(launcher['id'], 'minna_nihongo_2')
+        self.assertEqual(launcher['display_name'], '大家的日语初级二')
+        self.assertEqual(device.REMOTE, '/apps/minna_nihongo_2')
+        self.assertEqual(OWN_UI, '/nand/apps/minna_nihongo_2/scripts/main.lua')
+        self.assertEqual(bridge.WEB_PORT, 7866)
+        self.assertIn('com.wuhao.esp-minna-nihongo-2', (ROOT / 'host/service.py').read_text(encoding='utf-8'))
+        receiver = (ROOT / 'app/scripts/receiver.lua').read_text(encoding='utf-8')
+        self.assertIn('http.app("minna_nihongo_2")', receiver)
+        self.assertIn('minna_nihongo_2_receiver', (ROOT / 'app/scripts/main.lua').read_text(encoding='utf-8'))
+
     # -- background behaviour -------------------------------------------------------------------------------
     def test_background_404_with_mini_active_does_not_bootstrap_or_steal(self):
         fake = self.install(FakeDevice([MINI_RECEIVER, MINI_UI, MINI_IND]))
@@ -145,6 +159,13 @@ class CoexistenceTests(unittest.TestCase):
         self.assertEqual(fake.mutations, [])
         self.assertEqual(bridge.STATE.receiver_state, 'waiting_other_app_active')
         self.assertTrue(fake.has(MINI_UI) and fake.has(MINI_IND) and fake.has(MINI_RECEIVER))
+
+    def test_background_404_with_first_volume_active_does_not_bootstrap_or_steal(self):
+        fake = self.install(FakeDevice([MINI_RECEIVER, MINNA1_UI]))
+        self.assertFalse(bridge.push_state())
+        self.assertEqual(fake.mutations, [])
+        self.assertEqual(bridge.STATE.receiver_state, 'waiting_other_app_active')
+        self.assertTrue(fake.has(MINNA1_UI) and fake.has(MINI_RECEIVER))
 
     def test_backoff_then_receiver_only_recovery_when_mini_idle(self):
         fake = self.install(FakeDevice([MINI_RECEIVER, MINI_UI, MINI_IND]))
@@ -172,7 +193,7 @@ class CoexistenceTests(unittest.TestCase):
 
     def test_startup_script_check_is_read_only(self):
         fake = self.install(
-            FakeDevice([MINI_RECEIVER, MINNA_RECEIVER, OWN_UI], files={'/apps/minna_nihongo/scripts/main.lua': b'old'})
+            FakeDevice([MINI_RECEIVER, MINNA_RECEIVER, OWN_UI], files={'/apps/minna_nihongo_2/scripts/main.lua': b'old'})
         )
         bridge.STATE.deploy_checked = False
         self.assertTrue(bridge.push_state())
@@ -195,6 +216,14 @@ class CoexistenceTests(unittest.TestCase):
         self.assertEqual(fake.mutations[0][2], MINI_UI)
         self.assertTrue(fake.has(MINI_RECEIVER) and fake.has(AIR_RECEIVER))  # receivers (incl. Air) untouched
 
+    def test_explicit_activation_can_hand_off_first_volume_ui_only(self):
+        fake = self.install(FakeDevice([MINI_RECEIVER, MINNA1_UI, MINNA_RECEIVER, AIR_RECEIVER]))
+        out = device.ensure_start(explicit=True)
+        self.assertTrue(out['ok'], out)
+        self.assertEqual(fake.mutations[0], ('stop', 'j1', MINNA1_UI))
+        self.assertTrue(fake.has(MINNA_RECEIVER) and fake.has(MINI_RECEIVER) and fake.has(AIR_RECEIVER))
+        self.assertTrue(fake.has(OWN_UI))
+
     def test_lookalike_paths_are_never_stopped_or_counted(self):
         lookalike_own = '/tmp/x' + OWN_UI
         lookalike_mini = '/tmp/x' + MINI_UI
@@ -204,11 +233,11 @@ class CoexistenceTests(unittest.TestCase):
         self.assertEqual(fake.mutations, [])
 
     def test_deploy_refuses_while_ui_running_and_uploads_only_diffs_otherwise(self):
-        files = {'/apps/minna_nihongo/scripts/main.lua': b'old'}
+        files = {'/apps/minna_nihongo_2/scripts/main.lua': b'old'}
         for name in device.DEPLOY_FILES:
             local = ROOT / 'app' / 'scripts' / name
             if name != 'main.lua' and local.exists():
-                files['/apps/minna_nihongo/scripts/' + name] = local.read_bytes()
+                files['/apps/minna_nihongo_2/scripts/' + name] = local.read_bytes()
         fake = self.install(FakeDevice([MINNA_RECEIVER, OWN_UI], files=files))
         out = device.deploy_scripts()
         self.assertEqual(out['state'], 'ui_running')
@@ -291,7 +320,7 @@ class CoexistenceTests(unittest.TestCase):
 
     def test_main_lua_drains_stale_lifecycle_exit_queue(self):
         main_lua = (ROOT / 'app/scripts/main.lua').read_text(encoding='utf-8')
-        self.assertIn('while thread.sync.queue_recv("minna_nihongo_lifecycle",0) do end', main_lua)
+        self.assertIn('while thread.sync.queue_recv("minna_nihongo_2_lifecycle",0) do end', main_lua)
 
     def test_ownership_activate_never_stops_receivers_or_indicators(self):
         owner_lua = (ROOT / 'app/scripts/ownership.lua').read_text(encoding='utf-8')

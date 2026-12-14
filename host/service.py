@@ -10,9 +10,9 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-LABEL = 'com.wuhao.esp-minna-nihongo'
+LABEL = 'com.wuhao.esp-minna-nihongo-2'
 PLIST = Path.home() / 'Library/LaunchAgents' / f'{LABEL}.plist'
-PYTHON = sys.executable
+PYTHON = str(Path(sys.executable).resolve())
 
 
 def run(args: list[str], check: bool = True) -> subprocess.CompletedProcess:
@@ -53,16 +53,22 @@ def main() -> None:
         return
 
     assert Path(PYTHON).exists()
-    (ROOT / 'evidence').mkdir(exist_ok=True)
+    if str(ROOT).startswith('/Volumes/'):
+        log_dir = Path.home() / 'Library/Logs/esp-minna-nihongo-2'
+        work_dir = str(Path.home())
+    else:
+        log_dir = ROOT / 'evidence'
+        work_dir = str(ROOT)
+    log_dir.mkdir(parents=True, exist_ok=True)
     data = {
         'Label': LABEL,
         'ProgramArguments': [PYTHON, str(ROOT / 'host/bridge.py')],
-        'WorkingDirectory': str(ROOT),
+        'WorkingDirectory': work_dir,
         'RunAtLoad': True,
         'KeepAlive': True,
         'ThrottleInterval': 10,
-        'StandardOutPath': str(ROOT / 'evidence/bridge.log'),
-        'StandardErrorPath': str(ROOT / 'evidence/bridge-errors.log'),
+        'StandardOutPath': str(log_dir / 'bridge.log'),
+        'StandardErrorPath': str(log_dir / 'bridge-errors.log'),
         'EnvironmentVariables': {
             'PATH': str(Path.home() / '.local/bin')
             + ':/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin'

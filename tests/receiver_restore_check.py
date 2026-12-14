@@ -45,7 +45,7 @@ end
 lua.execute((ROOT / "app/scripts/receiver.lua").read_text())
 assert len(lua.globals().starts) == 0, "Receiver startup must remain passive"
 callback = lua.globals().handlers["/control"]
-own = "/nand/apps/minna_nihongo/scripts/receiver.lua"
+own = "/nand/apps/minna_nihongo_2/scripts/receiver.lua"
 air = "/nand/apps/ai_badge/scripts/receiver.lua"
 indicator = "/nand/apps/ai_badge/scripts/indicator_worker.lua"
 badge = "/nand/apps/ai_mac_mini/scripts/receiver.lua"

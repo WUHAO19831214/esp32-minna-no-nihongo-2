@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download all 238 tracks of 《大家的日语初级1(第二版听力练习)》 (Album ID: 67798305) from Ximalaya."""
+"""Download all 225 tracks of 《大家的日语初级2(第二版听力练习)》 (Album ID: 67844970)."""
 from __future__ import annotations
 
 import base64
@@ -11,13 +11,10 @@ import subprocess
 import time
 import urllib.request
 
-ALBUM_ID = 67798305
+ALBUM_ID = 67844970
 AES_KEY_HEX = "aaad3e4fd540b0f79dca95606e72bf93"
 ROOT = Path(__file__).resolve().parents[1]
-AUDIO_ROOT = ROOT / "audio" / "minna_no_nihongo_1"
-AGENT_AUDIO_LINK = Path(
-    "/Users/wuhao/LocalProjects/Codex/macmini/local-teaching-agent/minna-no-nihongo-agent/data/audio"
-)
+AUDIO_ROOT = ROOT / "audio" / "minna_no_nihongo_2"
 
 CN_NUM = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
 
@@ -161,6 +158,8 @@ def main() -> None:
     AUDIO_ROOT.mkdir(parents=True, exist_ok=True)
     tracks = fetch_all_tracks()
     print(f"Fetched {len(tracks)} tracks from Ximalaya album {ALBUM_ID}")
+    if len(tracks) != 225:
+        raise RuntimeError(f"Expected 225 tracks in album {ALBUM_ID}, got {len(tracks)}; existing manifest was preserved")
     results: list[dict] = []
     failures: list[str] = []
 
@@ -183,9 +182,13 @@ def main() -> None:
     for r in results:
         by_lesson.setdefault(r["lesson"], []).append(r)
 
+    if failures:
+        print(f"Download incomplete; existing manifest was preserved (failures={len(failures)})")
+        raise SystemExit(1)
+
     manifest = {
         "album_id": ALBUM_ID,
-        "album_title": "大家的日语初级1(第二版听力练习)",
+        "album_title": "大家的日语初级2(第二版听力练习)",
         "anchor": "和富岳日语",
         "source_url": f"https://www.ximalaya.com/album/{ALBUM_ID}",
         "total_tracks": len(results),
@@ -194,16 +197,7 @@ def main() -> None:
     }
     manifest_path = AUDIO_ROOT / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Saved manifest with {len(results)} tracks to {manifest_path} (failures={len(failures)})")
-
-    # Symlink into minna-no-nihongo-agent/data/audio so the local teaching agent can also access it
-    try:
-        AGENT_AUDIO_LINK.parent.mkdir(parents=True, exist_ok=True)
-        if not AGENT_AUDIO_LINK.exists():
-            AGENT_AUDIO_LINK.symlink_to(AUDIO_ROOT)
-            print(f"Linked {AGENT_AUDIO_LINK} -> {AUDIO_ROOT}")
-    except Exception as exc:
-        print(f"Symlink note: {exc}")
+    print(f"Saved manifest with {len(results)} tracks to {manifest_path} (failures=0)")
 
 
 if __name__ == "__main__":

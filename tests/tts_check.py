@@ -20,11 +20,11 @@ def table(d):
 
 model = lua.execute((ROOT / 'app/scripts/model.lua').read_text(encoding='utf-8'))
 s = model.new()
-model.feed(s, table(build_device_snapshot(lesson_num=6, flash_cat='vocab', quiz_mode='fill_blank')), 1000)
+model.feed(s, table(build_device_snapshot(lesson_num=26, flash_cat='vocab', quiz_mode='fill_blank')), 1000)
 
 for target in ('esp32', 'bt', 'airplay'):
     s = model.new()
-    model.feed(s, table(build_device_snapshot(lesson_num=6)), 1000)
+    model.feed(s, table(build_device_snapshot(lesson_num=26)), 1000)
     # lesson track playing, then user taps a card read-aloud
     model.feed(s, table({'audio_cmd': {'action': 'play', 'target': target, 'seq': 10 if target == 'esp32' else 20,
                                         'start_sec': 0, 'end_sec': 30, 'ab_state': 'off'}}), 2000)

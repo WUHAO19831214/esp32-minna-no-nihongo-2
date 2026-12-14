@@ -1,1 +1,1 @@
-{"schema_version":1,"id":"minna_nihongo","display_name":"大家的日语","entry":"scripts/main.lua","icon":"assets/icon.jpg","args":{},"order":4,"visible":true}
+{"schema_version":1,"id":"minna_nihongo_2","display_name":"大家的日语初级二","entry":"scripts/main.lua","icon":"assets/icon.jpg","args":{},"order":4,"visible":true}

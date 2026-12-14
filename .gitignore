@@ -1,7 +1,9 @@
 # Runtime caches & compiled binaries
 .runtime/
+.venv/
 backups/
 evidence/grounded-*/
+evidence/minna2-*/
 evidence/*.log
 evidence/latest.json
 evidence/bootstrap.json
@@ -16,5 +18,5 @@ bridge.local.json
 app/config.json
 
 # Large raw MP3 audio files (manifest.json and download script are tracked)
-audio/minna_no_nihongo_1/lesson_*/*.mp3
+audio/minna_no_nihongo_2/lesson_*/*.mp3
 app/clip.mp3

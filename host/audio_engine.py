@@ -10,7 +10,7 @@ import subprocess
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-AUDIO_DIR = ROOT / "audio" / "minna_no_nihongo_1"
+AUDIO_DIR = ROOT / "audio" / "minna_no_nihongo_2"
 AUDIO_ROOT = AUDIO_DIR
 MANIFEST_PATH = AUDIO_DIR / "manifest.json"
 CACHE_DIR = ROOT / ".runtime" / "audio_cache"
@@ -23,12 +23,16 @@ def load_manifest() -> dict[str, Any]:
     return json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
 
 
+def get_track_path(track: dict[str, Any]) -> Path:
+    return AUDIO_DIR / str(track["file"])
+
+
 def get_lesson_tracks(lesson: str) -> list[dict[str, Any]]:
     s = str(lesson).strip().removeprefix("lesson_").removeprefix("L").removeprefix("l")
     try:
         lid = f"{int(s):03d}"
     except ValueError:
-        lid = "006"
+        lid = "026"
     manifest = load_manifest()
     lessons = manifest.get("lessons") or {}
     tracks = lessons.get(lid) or []

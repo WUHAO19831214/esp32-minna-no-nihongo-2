@@ -5,7 +5,7 @@ local delay=require("delay")
 local json=require("json")
 local thread=require("thread")
 local capability=require("capability")
-local root=storage.join_path(storage.get_root_dir(),"apps","minna_nihongo")
+local root=storage.join_path(storage.get_root_dir(),"apps","minna_nihongo_2")
 local model=dofile(root.."/scripts/model.lua")
 local render=dofile(root.."/scripts/render.lua")
 local s=model.new()
@@ -79,10 +79,10 @@ local function emit_event(ev,now)
   ev.id=boot_tag.."-"..tostring(event_seq)
   ev.created_ms=math.floor(now)
   local raw=json.encode(ev)
-  local ok=thread.sync.queue_send("minna_nihongo_events",raw,0)
+  local ok=thread.sync.queue_send("minna_nihongo_2_events",raw,0)
   if not ok then
-    thread.sync.queue_recv("minna_nihongo_events",0)
-    thread.sync.queue_send("minna_nihongo_events",raw,0)
+    thread.sync.queue_recv("minna_nihongo_2_events",0)
+    thread.sync.queue_send("minna_nihongo_2_events",raw,0)
   end
 end
 
@@ -122,7 +122,7 @@ local function play_clip_file()
 end
 
 local function load_local_lesson(lesson_num)
-  local fname=string.format("lessons/L%02d.json",math.floor(tonumber(lesson_num) or 6))
+  local fname=string.format("lessons/L%02d.json",math.floor(tonumber(lesson_num) or 26))
   local b=load_json(fname)
   if b then
     stop_clip()
@@ -188,14 +188,14 @@ end
 
 local function run()
   if not (args and args.lifecycle_prepared) then
-    while thread.sync.queue_recv("minna_nihongo_lifecycle",0) do end
+    while thread.sync.queue_recv("minna_nihongo_2_lifecycle",0) do end
   end
   dofile(root.."/scripts/ownership.lua").activate(thread)
-  local found,status=thread.get("minna_nihongo_receiver")
+  local found,status=thread.get("minna_nihongo_2_receiver")
   if not found or not status:find("status=running",1,true) then
     thread.start(root.."/scripts/receiver.lua",{},{
-      name="minna_nihongo_receiver",
-      exclusive="minna_nihongo_receiver",
+      name="minna_nihongo_2_receiver",
+      exclusive="minna_nihongo_2_receiver",
       replace=false,
       timeout_ms=0
     })
@@ -219,10 +219,10 @@ local function run()
 
   while true do
     local now=system.millis()
-    if thread.sync.queue_recv("minna_nihongo_lifecycle",0)=="exit" then break end
+    if thread.sync.queue_recv("minna_nihongo_2_lifecycle",0)=="exit" then break end
 
     while true do
-      local raw=thread.sync.queue_recv("minna_nihongo_feed",0)
+      local raw=thread.sync.queue_recv("minna_nihongo_2_feed",0)
       if not raw then break end
       local ok,d=pcall(json.decode,raw)
       if ok and type(d)=="table" then
@@ -422,10 +422,10 @@ local function run()
         uptime_ms=now,
         version="1.4.0"
       })
-      local ok=thread.sync.queue_send("minna_nihongo_health",hraw,0)
+      local ok=thread.sync.queue_send("minna_nihongo_2_health",hraw,0)
       if not ok then
-        thread.sync.queue_recv("minna_nihongo_health",0)
-        thread.sync.queue_send("minna_nihongo_health",hraw,0)
+        thread.sync.queue_recv("minna_nihongo_2_health",0)
+        thread.sync.queue_send("minna_nihongo_2_health",hraw,0)
       end
       last_health=now
     end
@@ -440,5 +440,5 @@ cleanup()
 if owns_display then
   pcall(function() dofile(root.."/scripts/ownership.lua").deactivate(thread,storage) end)
 end
-if not ok then print("[minna_nihongo] failed "..tostring(err));error(err) end
-print(string.format("[minna_nihongo] closed frames=%d mean_draw_ms=%.1f",frames,total_ms/math.max(1,frames)))
+if not ok then print("[minna_nihongo_2] failed "..tostring(err));error(err) end
+print(string.format("[minna_nihongo_2] closed frames=%d mean_draw_ms=%.1f",frames,total_ms/math.max(1,frames)))

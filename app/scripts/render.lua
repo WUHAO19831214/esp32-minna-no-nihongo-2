@@ -124,7 +124,7 @@ local function draw_header(sc,s,linked)
   pill(sc,54,8,100,36,lid,16,true,0xFF1D3248,C.teal)
   pill(sc,158,8,38,36,">",20,false,C.panel,C.teal)
   sc:fill_circle(210,26,4,linked and C.teal or C.orange)
-  text(sc,220,17,linked and "大家的日语" or "大家的日语(离线)",16,C.white,122)
+  text(sc,220,17,linked and "大家的日语初级2" or "大家的日语初级2(离线)",16,C.white,122)
   pill(sc,346,8,80,36,"发音",16,false,0xFF1F364D,C.blue)
   pill(sc,432,8,36,36,"X",20,false,C.panel,C.dim)
 end
@@ -275,8 +275,9 @@ local function draw_lessons(sc,s)
     local col=(i-1)%5
     local x=20+col*89
     local y=58+row*47
-    local active=(s.lesson==i)
-    pill(sc,x,y,84,41,string.format("第%02d课",i),16,active,C.teal,C.dark)
+    local lesson=i+25
+    local active=(s.lesson==lesson)
+    pill(sc,x,y,84,41,string.format("第%02d课",lesson),16,active,C.teal,C.dark)
   end
 
   local sum=s.data.summary or {}

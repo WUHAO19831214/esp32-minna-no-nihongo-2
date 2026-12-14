@@ -35,7 +35,7 @@ def rebuild_mastery(logs):
     return rebuilt
 
 
-def repair(student_id="default_student"):
+def repair(student_id="minna2_default_student"):
     directory = dataset.STUDENTS_DIR / student_id
     marker = directory / "grounded_history_repair_20261024.json"
     if marker.exists():
@@ -45,7 +45,7 @@ def repair(student_id="default_student"):
     counts = Counter(r.get("final_label") or r.get("predicted_label") for r in logs if r.get("archive_status", "safe") == "safe")
     assert dict(counts) == {label: item["total_count"] for label, item in mastery.items()}, "Mastery/log coverage mismatch; manual review required"
     assert all(not item.get("review_count") and not item.get("mastered_count") for item in mastery.values()), "Existing review outcomes need a separate migration"
-    sources = {r["sentence"] for n in range(1, 26) for r in dataset.load_lesson_sentences(str(n))}
+    sources = {r["sentence"] for n in range(26, 51) for r in dataset.load_lesson_sentences(str(n))}
     corrected = quarantined = 0
     invalid_sessions = set()
     changed = []

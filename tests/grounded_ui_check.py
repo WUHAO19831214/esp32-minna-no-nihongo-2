@@ -26,7 +26,7 @@ render = lua.execute((ROOT / "app/scripts/render.lua").read_text())
 render.init(lua.table_from({"load_font": lambda p: BitmapFont(p)}), str(ROOT / "app"))
 font = BitmapFont(ROOT / "app/assets/cjk-16.dfn")
 missing = set()
-for n in range(1, 26):
+for n in range(26, 51):
     bundle = build_lesson_bundle(n)
     s = model.new()
     assert model.apply_lesson_bundle(s, table(bundle))
@@ -46,21 +46,21 @@ for n in range(1, 26):
     render.draw(Screen(), s, 1000)
 assert not missing, f"Missing glyphs: {''.join(sorted(missing))}"
 
-source = next(r for r in load_lesson_sentences("13") if r["sentence"] == "わたしはすしを食べたいです。")
+source = next(r for r in load_lesson_sentences("26") if make_question(r, "fill_blank", random.Random(0)))
 q = make_question(source, "fill_blank", random.Random(0))
 s = model.new()
-model.feed(s, table({"lesson": 13, "quiz_mode": "fill_blank", "quizzes_by_mode": {"fill_blank": [q]}}), 1000)
+model.feed(s, table({"lesson": 26, "quiz_mode": "fill_blank", "quizzes_by_mode": {"fill_blank": [q]}}), 1000)
 s.page = 2
 model.touch(s, table({"x": 230, "y": 220}), 1100)
 action, event = model.touch(s, None, 1130)
 assert action == "answer" and event.question_id == q["question_id"]
-output = ROOT / "evidence/grounded-20261024"
+output = ROOT / "evidence/minna2-20261214"
 output.mkdir(parents=True, exist_ok=True)
 screen = Screen()
 s.quiz_selected = 0
 render.draw(screen, s, 1200)
-screen.im.save(output / "lesson13-fill.png")
+screen.im.save(output / "lesson26-fill.png")
 s.quiz_selected = q["correct"]
 render.draw(screen, s, 1230)
-screen.im.save(output / "lesson13-answer.png")
-print("25 lesson bundles: empty modes, font coverage, question IDs and L13 rendering OK")
+screen.im.save(output / "lesson26-answer.png")
+print("25 Elementary 2 lesson bundles: empty modes, font coverage, question IDs and L26 rendering OK")
